@@ -1,0 +1,19 @@
+{
+  "name": "gue-smart-farming-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace @gue/web",
+    "dev:api": "npm run dev --workspace @gue/api",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "db:generate": "npm run db:generate --workspace @gue/db",
+    "db:migrate": "npm run db:migrate --workspace @gue/db"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}

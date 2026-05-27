@@ -1,0 +1,14 @@
+﻿
+
+# Node and build outputs
+node_modules/
+platform/node_modules/
+platform/apps/web/.next/
+platform/apps/web/out/
+
+# Env files
+.env
+platform/.env
+**/.env
+**/.env.local
+
