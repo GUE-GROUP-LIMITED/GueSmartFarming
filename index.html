@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gue Smart Farming Limited</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Manrope:wght@400;600;700;800&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Manrope", "Trebuchet MS", sans-serif;
+    background: #f5f7f6;
+    color: #1f2a28;
+    line-height: 1.55;
+}
+
+/* HEADER */
+header {
+    background: #0b3d2e;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.brand-logo {
+    width: 92px;
+    height: 92px;
+    display: block;
+    margin: 0 auto 10px;
+    object-fit: contain;
+    object-position: center;
+    padding: 6px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+header h1 {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 42px;
+    letter-spacing: 0.4px;
+}
+
+header p {
+    margin: 5px 0 0;
+    font-size: 18px;
+    color: #e7f4ee;
+}
+
+/* NAV */
+nav {
+    background: #145c43;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 0.2px;
+}
+
+nav a:hover {
+    background: #1f7a58;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(rgba(11, 61, 46, 0.55), rgba(11, 61, 46, 0.45)), url('bags.png') center 22%/cover;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.hero h2 {
+    font-size: 42px;
+    background: rgba(0,0,0,0.35);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 900px;
+    line-height: 1.15;
+}
+
+/* SECTIONS */
+.section {
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: auto;
+    border-top: 1px solid #dbe8e2;
+}
+
+.section h2 {
+    color: #0b3d2e;
+    margin-bottom: 20px;
+    font-size: 38px;
+    font-family: "Fraunces", Georgia, serif;
+}
+
+.section:nth-of-type(odd) {
+    background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0));
+}
+
+.section-intro {
+    color: #455;
+    margin-top: -8px;
+    margin-bottom: 24px;
+    font-size: 18px;
+}
+
+/* CARDS */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.shop-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.shop-grid .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.shop-grid .price {
+    margin-top: auto;
+}
+
+.shop-grid .btn {
+    align-self: flex-start;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3 {
+    margin-top: 0;
+    font-size: 34px;
+    line-height: 1.08;
+    color: #163f34;
+}
+
+.showcase-image {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.2);
+    margin-top: 10px;
+}
+
+.label-preview {
+    height: 250px;
+    border-radius: 10px;
+    border: 1px solid #d7e1dd;
+    margin-bottom: 14px;
+    background-image: url('labels.png');
+    background-repeat: no-repeat;
+    background-size: 1250px 833px;
+    background-color: #f6f8f7;
+}
+
+.label-starter {
+    background-position: -24px -78px;
+}
+
+.label-grower {
+    background-position: -336px -78px;
+}
+
+.label-fish {
+    background-position: -248px -428px;
+}
+
+.label-pig {
+    background-position: -566px -428px;
+}
+
+.label-fertilizer {
+    background-position: -1098px -425px;
+}
+
+.price {
+    margin: 8px 0 14px;
+    font-weight: bold;
+    color: #145c43;
+}
+
+.cart {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    min-height: 90px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5ece9;
+    padding: 8px 0;
+}
+
+.cart-total {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.cart-actions {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* FOOTER */
+footer {
+    background: #0b3d2e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    padding: 11px 17px;
+    background: #1f7a58;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.btn:hover {
+    background: #145c43;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #145c43;
+    border: 1px solid #145c43;
+}
+
+.btn-outline:hover {
+    color: white;
+}
+
+.contact-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 520ms ease, transform 520ms ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        height: 320px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+        padding: 14px;
+    }
+
+    .section h2 {
+        font-size: 31px;
+    }
+
+    .card h3 {
+        font-size: 29px;
+    }
+
+    .cart-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .label-preview {
+        height: 220px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <img class="brand-logo" src="logo-packaging-final.png" alt="Gue Smart Farming Limited logo">
+    <h1>Gue Smart Farming Limited</h1>
+    <p>Subsidiary of Gue Group Limited | Integrated Feed • Livestock • Fertilizer System</p>
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#feed">Feed Mill</a>
+    <a href="#farm">Farm</a>
+    <a href="#fertilizer">Fertilizer</a>
+    <a href="#shop">Shop</a>
+    <a href="#cart">Cart</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+    <h2>Building the Future of Sustainable Agriculture in Nigeria</h2>
+</div>
+
+<section class="section" id="about">
+    <h2>About Us</h2>
+    <p>
+        Gue Smart Farming Limited is an integrated agro-industrial company based in Nigeria,
+        focused on feed production, livestock farming, and organic fertilizer production.
+        We operate a circular system where feed, animals, and fertilizer work together for maximum efficiency.
+    </p>
+</section>
+
+<section class="section" id="feed">
+    <h2>Feed Mill Production</h2>
+    <img class="showcase-image" src="bags.png" alt="Gue Smart Farming feed and fertilizer bag lineup">
+    <div class="grid">
+        <div class="card">
+            <h3>Poultry Feed</h3>
+            <p>Starter, Grower, Finisher & Layer feeds produced from local Benue raw materials.</p>
+        </div>
+        <div class="card">
+            <h3>Fish Feed</h3>
+            <p>Floating and sinking feeds for catfish and tilapia farming systems.</p>
+        </div>
+        <div class="card">
+            <h3>Pig Feed</h3>
+            <p>High-protein formulations for fast growth and commercial pig farming.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="farm">
+    <h2>Integrated Farm System</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Poultry Units</h3>
+            <p>Broilers and layers for both production testing and commercial sales.</p>
+        </div>
+        <div class="card">
+            <h3>Fish Ponds</h3>
+            <p>Catfish production with controlled feeding and water recycling systems.</p>
+        </div>
+        <div class="card">
+            <h3>Piggery</h3>
+            <p>Modern pig farming system for fast-growing livestock production.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="fertilizer">
+    <h2>Organic Fertilizer Production</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Manure Recycling</h3>
+            <p>We convert animal waste into high-quality organic fertilizer.</p>
+        </div>
+        <div class="card">
+            <h3>Compost Products</h3>
+            <p>Eco-friendly soil enhancers for crop farmers.</p>
+        </div>
+        <div class="card">
+            <h3>Bio Fertilizer</h3>
+            <p>Processed nutrient-rich fertilizer for improved crop yield.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="shop">
+    <h2>Feed Shop</h2>
+    <p class="section-intro">Order directly from our platform and receive confirmation instantly.</p>
+    <div class="grid shop-grid">
+        <div class="card">
+            <div class="label-preview label-starter" aria-hidden="true"></div>
+            <h3>Broiler Starter (50kg)</h3>
+            <p class="price">N42,000</p>
+            <button class="btn" onclick="addToCart('Broiler Starter (50kg)', 42000)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <div class="label-preview label-grower" aria-hidden="true"></div>
+            <h3>Broiler Grower (50kg)</h3>
+            <p class="price">N38,000</p>
+            <button class="btn" onclick="addToCart('Broiler Grower (50kg)', 38000)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <div class="label-preview label-fish" aria-hidden="true"></div>
+            <h3>Fish Feed Floating (50kg)</h3>
+            <p class="price">N50,000</p>
+            <button class="btn" onclick="addToCart('Fish Feed Floating (50kg)', 50000)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <div class="label-preview label-pig" aria-hidden="true"></div>
+            <h3>Pig Feed (50kg)</h3>
+            <p class="price">N36,000</p>
+            <button class="btn" onclick="addToCart('Pig Feed (50kg)', 36000)">Add to Cart</button>
+        </div>
+        <div class="card">
+            <div class="label-preview label-fertilizer" aria-hidden="true"></div>
+            <h3>Organic Manure (50kg)</h3>
+            <p class="price">N8,000</p>
+            <button class="btn" onclick="addToCart('Organic Manure (50kg)', 8000)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="cart">
+    <h2>Your Cart</h2>
+    <div class="cart" id="cartBox">No items yet.</div>
+    <div class="cart-actions">
+        <button class="btn" onclick="checkout()">Checkout</button>
+        <button class="btn btn-outline" onclick="clearCart()">Clear Cart</button>
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Address: HVCH+482, Wannune 981107, Benue, Nigeria</p>
+    <p>Phone: <a href="tel:+2349041157068">0904 115 7068</a></p>
+    <p>Email: <a href="mailto:info@guesmartfarming.com">info@guesmartfarming.com</a></p>
+    <div class="contact-actions">
+        <a class="btn" href="https://wa.me/2349041157068?text=Hello%20Gue%20Smart%20Farming%20Limited%2C%20I%20want%20to%20make%20an%20order." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <a class="btn btn-outline" href="mailto:info@guesmartfarming.com?subject=Product%20Inquiry%20-%20Gue%20Smart%20Farming">Send Email</a>
+        <a class="btn btn-outline" href="https://maps.google.com/?q=HVCH%2B482%2C%20Wannune%20981107%2C%20Benue%2C%20Nigeria" target="_blank" rel="noopener noreferrer">Open Map</a>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Gue Smart Farming Limited | Powered by Gue Group Limited</p>
+</footer>
+
+<script>
+let cart = [];
+
+function formatNaira(amount) {
+    return new Intl.NumberFormat("en-NG").format(amount);
+}
+
+function addToCart(name, price) {
+    cart.push({ name, price });
+    renderCart();
+}
+
+function renderCart() {
+    const box = document.getElementById("cartBox");
+
+    if (cart.length === 0) {
+        box.innerHTML = "No items yet.";
+        return;
+    }
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach((item) => {
+        html += `<div class="cart-item"><span>${item.name}</span><strong>N${formatNaira(item.price)}</strong></div>`;
+        total += item.price;
+    });
+
+    html += `<div class="cart-total">Total: N${formatNaira(total)}</div>`;
+    box.innerHTML = html;
+}
+
+function clearCart() {
+    cart = [];
+    renderCart();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Cart is empty");
+        return;
+    }
+
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    alert("Order placed. Total: N" + formatNaira(total) + "\nWe will contact you for delivery.");
+    clearCart();
+}
+
+function initRevealAnimation() {
+    const nodes = document.querySelectorAll(".section, .card, .hero h2");
+
+    nodes.forEach((node) => node.classList.add("reveal"));
+
+    if (!("IntersectionObserver" in window)) {
+        nodes.forEach((node) => node.classList.add("is-visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: "0px 0px -35px 0px"
+    });
+
+    nodes.forEach((node) => observer.observe(node));
+}
+
+initRevealAnimation();
+</script>
+
+</body>
+</html>
