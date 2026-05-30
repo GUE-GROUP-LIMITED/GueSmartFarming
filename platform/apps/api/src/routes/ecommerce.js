@@ -17,7 +17,6 @@ const products = [
 const orders = [];
 
 const createOrderSchema = z.object({
-  farmerId: z.string(),
   items: z.array(
     z.object({
       productId: z.string(),
@@ -46,6 +45,7 @@ router.post("/orders", auth(), (req, res) => {
 
   const order = {
     id: `ord-${Date.now()}`,
+    farmerId: req.user.id,
     status: "placed",
     createdAt: new Date().toISOString(),
     workflow: [

@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "UserRole" AS ENUM ('ADMIN', 'MANAGER', 'FARMER', 'WAREHOUSE', 'OPERATOR', 'QC', 'DISPATCH', 'FINANCE', 'FARM_STAFF', 'SALES');
+CREATE TYPE "UserRole" AS ENUM ('CUSTOMER', 'ADMIN', 'MANAGER', 'FARMER', 'STAFF', 'WAREHOUSE', 'OPERATOR', 'QC', 'DISPATCH', 'FINANCE', 'FARM_STAFF', 'SALES');
 
 -- CreateEnum
 CREATE TYPE "OrderStatus" AS ENUM ('PLACED', 'STOCK_CONFIRMED', 'PRODUCTION_NOTIFIED', 'DISPATCH_ASSIGNED', 'IN_TRANSIT', 'DELIVERED', 'CANCELLED');
@@ -19,6 +19,17 @@ CREATE TABLE "User" (
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
     CONSTRAINT "User_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Session" (
+    "id" TEXT NOT NULL,
+    "token" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "expiresAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Session_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -208,6 +219,9 @@ CREATE TABLE "AuditLog" (
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "Session_token_key" ON "Session"("token");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Product_sku_key" ON "Product"("sku");
 
 -- CreateIndex
@@ -218,6 +232,9 @@ CREATE UNIQUE INDEX "ProductionBatch_batchNumber_key" ON "ProductionBatch"("batc
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Invoice_orderId_key" ON "Invoice"("orderId");
+
+-- AddForeignKey
+ALTER TABLE "Session" ADD CONSTRAINT "Session_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Order" ADD CONSTRAINT "Order_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;

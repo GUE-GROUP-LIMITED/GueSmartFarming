@@ -1,18 +1,59 @@
+import { parseCookies } from "./cookie.js";
+import { prisma } from "../db.js";
+
 export function auth(required = true) {
   return (req, res, next) => {
-    const role = req.header("x-role") || "farmer";
-    const userId = req.header("x-user-id") || "demo-user";
+    const run = async () => {
+      const cookies = parseCookies(req.headers.cookie || "");
+      const token = cookies.gue_auth;
 
-    if (required && !userId) {
-      return res.status(401).json({ error: "Unauthorized" });
-    }
+      if (!token) {
+        if (required) {
+          return res.status(401).json({ error: "Unauthorized" });
+        }
 
-    req.user = {
-      id: userId,
-      role
+        req.user = null;
+        return next();
+      }
+
+      const rows = await prisma.$queryRaw`
+        SELECT
+          s.id AS "sessionId",
+          s.token,
+          s."userId",
+          s."expiresAt",
+          u.id AS "id",
+          u."fullName",
+          u.email,
+          u.role
+        FROM "Session" s
+        INNER JOIN "User" u ON u.id = s."userId"
+        WHERE s.token = ${token}
+        LIMIT 1
+      `;
+
+      const session = rows[0];
+
+      if (!session || session.expiresAt <= new Date()) {
+        if (required) {
+          return res.status(401).json({ error: "Unauthorized" });
+        }
+
+        req.user = null;
+        return next();
+      }
+
+      req.user = {
+        id: session.id,
+        role: session.role.toLowerCase(),
+        fullName: session.fullName,
+        email: session.email
+      };
+
+      return next();
     };
 
-    next();
+    run().catch((error) => next(error));
   };
 }
 

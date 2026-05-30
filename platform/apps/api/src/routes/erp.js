@@ -18,7 +18,7 @@ const formulas = [
   }
 ];
 
-router.get("/formulations", auth(), permit("admin", "manager", "operator"), (_req, res) => {
+router.get("/formulations", auth(), permit("admin", "manager", "operator", "staff"), (_req, res) => {
   res.json(formulas);
 });
 

@@ -14,11 +14,17 @@ import accountingRouter from "./routes/accounting.js";
 import dashboardRouter from "./routes/dashboard.js";
 import paymentsRouter from "./routes/payments.js";
 import aiRouter from "./routes/ai.js";
+import authRouter from "./routes/auth.js";
 
 const app = express();
 const port = process.env.API_PORT || 4000;
 
-app.use(cors());
+app.use(
+  cors({
+    origin: process.env.WEB_ORIGIN || "http://localhost:3000",
+    credentials: true
+  })
+);
 app.use(express.json());
 app.use(morgan("dev"));
 
@@ -29,6 +35,8 @@ app.get("/health", (_req, res) => {
     version: "1.0.0"
   });
 });
+
+app.use("/api/auth", authRouter);
 
 app.use("/api/ecommerce", ecommerceRouter);
 app.use("/api/portal", portalRouter);
