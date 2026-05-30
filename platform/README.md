@@ -52,6 +52,17 @@ This folder implements a production-ready phase-1 architecture for Gue Smart Far
 - API: http://localhost:4000
 - Health: http://localhost:4000/health
 
+## Vercel Deployment (Monorepo)
+
+If deploying from this `platform` directory, configure your Vercel project as follows:
+
+- Root Directory: `platform` (or repo root if your Vercel project points there)
+- Framework Preset: Next.js
+- Install Command: `npm install`
+- Build Command: `npm run build --workspace @gue/web`
+
+This repository also includes `vercel.json` in this folder with install/build commands so production builds target the web app workspace.
+
 ## API Module Map
 
 - /api/ecommerce
