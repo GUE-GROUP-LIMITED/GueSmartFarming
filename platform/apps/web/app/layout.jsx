@@ -1,61 +1,197 @@
 import "./globals.css";
 import Link from "next/link";
+import Script from "next/script";
 import SiteHeaderNav from "./components/SiteHeaderNav";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.guesmartfarming.com";
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+
 export const metadata = {
-  title: "Gue Smart Farming Limited",
-  description: "Gue Smart Farming Limited public website and shop."
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Gue Smart Farming Limited | RC 9478818",
+    template: "%s | Gue Smart Farming Limited"
+  },
+  description: "Gue Smart Farming Limited — crop production, livestock farming, aquaculture, feed mill, organic fertilizer, and smart farming technologies in Wannune, Benue State, Nigeria. Subsidiary of Gue Group Limited.",
+  applicationName: "Gue Smart Farming Limited",
+  category: "Agriculture",
+  alternates: {
+    canonical: "/"
+  },
+  keywords: [
+    "Gue Smart Farming",
+    "feed mill Nigeria",
+    "livestock farming Benue",
+    "aquaculture Nigeria",
+    "organic fertilizer",
+    "broiler feed",
+    "fish feed",
+    "pig feed",
+    "Wannune"
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  },
+  openGraph: {
+    title: "Gue Smart Farming Limited",
+    description: "Integrated feed production, livestock, and organic fertilizer systems — Wannune, Benue State, Nigeria.",
+    type: "website",
+    url: siteUrl,
+    siteName: "Gue Smart Farming Limited",
+    locale: "en_NG",
+    images: [
+      {
+        url: "/og-image.svg",
+        width: 1200,
+        height: 630,
+        alt: "Gue Smart Farming Limited"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gue Smart Farming Limited",
+    description: "Integrated feed production, livestock, and organic fertilizer systems — Wannune, Benue State, Nigeria.",
+    images: ["/og-image.svg"]
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
+    other: {
+      "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || undefined
+    }
+  },
+  icons: {
+    icon: "/logo-packaging-final.png",
+    shortcut: "/logo-packaging-final.png",
+    apple: "/logo-packaging-final.png"
+  }
 };
 
 export default function RootLayout({ children }) {
+  const orgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Gue Smart Farming Limited",
+    legalName: "Gue Smart Farming Limited",
+    url: siteUrl,
+    email: "info@guesmartfarming.com",
+    telephone: "+2349041157068",
+    description:
+      "Integrated feed production, livestock farming, aquaculture, and organic fertilizer systems in Nigeria.",
+    logo: `${siteUrl}/logo-packaging-final.png`,
+    sameAs: [
+      "https://www.guegroup.com",
+      "https://www.guecyber.ng",
+      "https://www.guerealty.com"
+    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "HVCH+482, Wannune",
+      addressLocality: "Wannune",
+      addressRegion: "Benue",
+      postalCode: "981107",
+      addressCountry: "NG"
+    }
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Gue Smart Farming Limited",
+    url: siteUrl,
+    inLanguage: "en"
+  };
+
   return (
     <html lang="en">
       <body>
         <header className="site-header">
-          <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <div className="flex items-center">
-              <img className="header-logo" src="/logo-packaging-final.png" alt="Gue Smart Farming Limited logo" />
-            </div>
-            <SiteHeaderNav />
-          </div>
+          <SiteHeaderNav />
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <main className="site-main">{children}</main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
 
         <footer className="site-footer">
-          <div className="mx-auto grid max-w-6xl gap-6 px-4 py-10 md:grid-cols-3">
-            <section>
-              <img className="footer-logo" src="/logo-packaging-final.png" alt="Gue Smart Farming Limited logo" />
-              <h3>Gue Smart Farming Limited</h3>
-              <p>
-                Integrated feed production, livestock farming, and organic fertilizer systems built
-                for sustainable agriculture in Nigeria.
-              </p>
-            </section>
-
-            <section>
-              <h3>Quick Links</h3>
-              <div className="footer-links">
-                <Link href="/">Home</Link>
-                <Link href="/#shop">Shop</Link>
-                <Link href="/portal">Farmer Portal</Link>
-                <Link href="/#contact">Contact</Link>
+          <div className="site-footer__inner">
+            <div className="site-footer__top">
+              <div>
+                <div className="site-footer__brand">GUE <em>Smart Farming</em></div>
+                <p className="site-footer__brand-sub">
+                  Crop Production · Livestock · Aquaculture · Smart Farming · Subsidiary of Gue Group Limited
+                </p>
               </div>
-            </section>
 
-            <section>
-              <h3>Contact</h3>
-              <div className="footer-links">
-                <a href="tel:+2349041157068">0904 115 7068</a>
-                <a href="mailto:info@guesmartfarming.com">info@guesmartfarming.com</a>
-                <a href="https://wa.me/2349041157068" target="_blank" rel="noreferrer">WhatsApp</a>
+              <div className="site-footer__col">
+                <h4>Company</h4>
+                <ul>
+                  <li><Link href="/about">About</Link></li>
+                  <li><Link href="/feed">Feed Mill</Link></li>
+                  <li><Link href="/farm">Farm</Link></li>
+                  <li><Link href="/contact">Contact</Link></li>
+                </ul>
               </div>
-            </section>
-          </div>
 
-          <div className="site-footer__legal">
-            <p>© {new Date().getFullYear()} Gue Smart Farming Limited. All rights reserved.</p>
+              <div className="site-footer__col">
+                <h4>GUE Group</h4>
+                <ul>
+                  <li><a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group Limited</a></li>
+                  <li><a href="https://www.guecyber.ng" target="_blank" rel="noreferrer">Gue Cyber Nigeria</a></li>
+                  <li><a href="https://www.guecyber.com" target="_blank" rel="noreferrer">Gue Cyber Belgium</a></li>
+                  <li><a href="https://www.guerealty.com" target="_blank" rel="noreferrer">Gue Realty</a></li>
+                </ul>
+              </div>
+
+              <div className="site-footer__col">
+                <h4>Legal</h4>
+                <ul>
+                  <li><Link href="/privacy">Privacy Policy</Link></li>
+                  <li><Link href="/terms">Terms of Service</Link></li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="site-footer__bottom">
+              <span>
+                © {new Date().getFullYear()} GUE Smart Farming Ltd · RC 9478818 · Tax ID: 2620717638582 ·
+                Subsidiary of Gue Group Limited (RC 7501599) · Nigeria
+              </span>
+              <a href="mailto:info@guesmartfarming.com">info@guesmartfarming.com</a>
+            </div>
           </div>
         </footer>
+
+        {gaMeasurementId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="gtag-init" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaMeasurementId}', { page_path: window.location.pathname });
+              `}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

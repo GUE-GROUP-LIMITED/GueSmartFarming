@@ -1,5 +1,17 @@
 import ProtectedShell from "../components/ProtectedShell";
 
+export const metadata = {
+  title: "ERP",
+  description: "Protected feed mill ERP operations module.",
+  alternates: {
+    canonical: "/erp"
+  },
+  robots: {
+    index: false,
+    follow: false
+  }
+};
+
 const modules = [
   "Feed formulation",
   "Raw materials inventory",
@@ -14,7 +26,7 @@ export default function ErpPage() {
       title="Access Required"
       allowedRoles={["staff", "admin"]}
     >
-      <section className="space-y-4">
+      <section className="brand-page-shell brand-page-flow">
         <h2 className="text-3xl font-bold text-gue-deep">Feed Mill ERP System</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {modules.map((item) => (

@@ -176,7 +176,7 @@ export default function AccountClient() {
   }
 
   return (
-    <section className="space-y-6">
+    <section className="brand-page-shell brand-page-flow">
       <div className="page-hero compact-hero">
         <div className="page-hero__content">
           <p className="eyebrow">Account</p>

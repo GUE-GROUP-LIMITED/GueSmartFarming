@@ -77,7 +77,7 @@ export default function PortalClient() {
 
   if (!session) {
     return (
-      <section className="space-y-8">
+      <section className="brand-page-shell brand-page-flow">
         <div className="page-hero compact-hero">
           <div className="page-hero__content">
             <p className="eyebrow">Farmer Portal</p>
@@ -116,7 +116,7 @@ export default function PortalClient() {
   const unpaidInvoices = invoices.filter((invoice) => invoice.status !== "paid").length;
 
   return (
-    <section className="space-y-6">
+    <section className="brand-page-shell brand-page-flow">
       <div className="page-hero compact-hero">
         <div className="page-hero__content">
           <p className="eyebrow">Farmer portal</p>

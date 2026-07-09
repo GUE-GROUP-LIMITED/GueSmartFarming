@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>GUE Smart Farming Ltd | A Gue Group Company</title>
+<meta name="description" content="GUE Smart Farming Ltd — Crop Production · Livestock · Aquaculture · Smart Farming. Subsidiary of Gue Group Limited, Nigeria. RC 9478818."/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght+600;700;800&family=Inter:wght+400;500;600&family=JetBrains+Mono:wght+400;500&display=swap');
+:root{
+  --accent:        #1A7A3C;
+  --accent-l:      #22C55E;
+  --accent-dim:    rgba(26,122,60,0.10);
+  --accent-b:      rgba(26,122,60,0.20);
+  --red:           #CC2020;
+  --navy:          #1A2B5E;
+  --dark:          #0F1A3A;
+  --white:         #F0F6FF;
+  --gray:          #7A8FA6;
+  --gray-l:        #A8BCCE;
+  --text:          #C4D4E8;
+  --fh:'Syne',sans-serif;
+  --fb:'Inter',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#07111D;color:var(--text);font-family:var(--fb);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(7,17,29,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--accent-b);position:relative}
+nav::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red) 0%,var(--accent) 55%,transparent 100%)}
+.nav-brand{display:flex;align-items:center;gap:12px;padding:14px 0}
+.nav-logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--dark),var(--accent));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;filter:drop-shadow(0 0 6px var(--accent-dim))}
+.nav-name{font-family:var(--fh);font-weight:800;font-size:1rem;color:var(--white);line-height:1.1;letter-spacing:-.02em}
+.nav-name em{font-style:normal;color:var(--accent-l)}
+.nav-sub{font-family:var(--fm);font-size:0.6rem;color:rgba(255,255,255,0.6);letter-spacing:.04em}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{font-size:0.82rem;color:var(--gray);font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--accent-l)}
+.nav-cta{background:var(--accent);color:#fff;padding:9px 22px;border-radius:4px;font-weight:700;font-size:0.82rem;transition:opacity .2s;white-space:nowrap}
+.nav-cta:hover{opacity:.88}
+/* HERO */
+.hero{min-height:88vh;display:flex;align-items:center;padding:100px 6% 70px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(150deg, rgba(15,26,58,0.85) 0%, rgba(26,74,40,0.75) 100%),url("https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=80") center/cover no-repeat;z-index:0}
+.hero-topbar{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--red) 0%,var(--accent) 50%,var(--navy) 100%);z-index:3}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--accent-b) 1px,transparent 1px),linear-gradient(90deg,var(--accent-b) 1px,transparent 1px);background-size:52px 52px;opacity:.35;mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,black 10%,transparent 80%);z-index:1}
+.hero-inner{position:relative;z-index:2;max-width:780px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:0.7rem;color:rgba(255,255,255,.92);letter-spacing:.08em;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:5px 14px;border-radius:20px;margin-bottom:24px}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--accent-l);animation:p 2s infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:var(--fh);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:800;line-height:1.1;color:var(--white);letter-spacing:-.03em;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:var(--accent-l)}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.88);max-width:580px;line-height:1.8;margin-bottom:32px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.btn-p{background:var(--accent);color:#fff;padding:13px 28px;border-radius:4px;font-weight:700;font-size:.875rem;transition:opacity .2s}
+.btn-p:hover{opacity:.88}
+.btn-g{border:1px solid rgba(255,255,255,.4);color:var(--white);padding:13px 28px;border-radius:4px;font-weight:600;font-size:.875rem;backdrop-filter:blur(8px);transition:background .2s}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.85);padding:4px 13px;border-radius:20px;font-size:.72rem;font-family:var(--fm)}
+/* TRUST BAR */
+.trust{background:rgba(15,26,58,.65);border-top:1px solid var(--accent-b);border-bottom:1px solid var(--accent-b);padding:16px 6%;display:flex;justify-content:center;gap:36px;flex-wrap:wrap}
+.trust span{font-size:.72rem;color:var(--gray);font-family:var(--fm);padding-left:14px;position:relative}
+.trust span::before{content:'✓';position:absolute;left:0;color:var(--accent-l);font-weight:700}
+/* SECTION */
+section{padding:80px 6%}
+.mono{font-family:var(--fm);font-size:.7rem;color:var(--accent-l);letter-spacing:.12em;text-transform:uppercase;display:inline-block;border-bottom:2px solid var(--red);padding-bottom:2px;margin-bottom:10px}
+.sh{font-family:var(--fh);font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;color:var(--white);letter-spacing:-.025em;line-height:1.15;margin-bottom:12px}
+.sp{color:var(--gray-l);font-size:.975rem;max-width:540px;line-height:1.75;margin-bottom:44px}
+.alt{background:rgba(15,42,92,.35);border-top:1px solid var(--accent-b);border-bottom:1px solid var(--accent-b)}
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:18px}
+.svc-card{padding:26px;border-radius:8px;background:rgba(10,30,53,.8);border:1px solid var(--accent-b);position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0;transition:opacity .2s}
+.svc-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{font-size:1.4rem;margin-bottom:12px}
+.svc-title{font-family:var(--fh);font-weight:700;font-size:.98rem;color:var(--white);margin-bottom:8px}
+.svc-desc{font-size:.845rem;color:var(--gray);line-height:1.65}
+/* HISTORY */
+.timeline{max-width:700px}
+.tl{display:grid;grid-template-columns:90px 1fr;gap:24px;position:relative}
+.tl::before{content:'';position:absolute;left:89px;top:20px;bottom:-1px;width:1px;background:var(--accent-b)}
+.tl:last-child::before{display:none}
+.tl-year{font-family:var(--fm);font-size:.78rem;color:var(--accent-l);padding-top:16px;text-align:right;font-weight:500}
+.tl-body{padding:12px 0 28px 24px;border-left:1px solid var(--accent-b);position:relative}
+.tl-dot{position:absolute;left:-5px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--accent-l)}
+.tl-co{font-family:var(--fh);font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:2px}
+.tl-role{font-size:.7rem;color:var(--accent-l);font-family:var(--fm);margin-bottom:8px}
+.tl-desc{font-size:.825rem;color:var(--gray-l);line-height:1.7}
+/* GROUP STRIP */
+.group-strip{background:linear-gradient(90deg,var(--accent-dim) 0%,rgba(7,17,29,0) 100%);border:1px solid var(--accent-b);border-radius:10px;padding:36px 40px;display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin:56px 6%}
+.group-label{font-family:var(--fm);font-size:.68rem;color:var(--accent-l);letter-spacing:.1em;margin-bottom:8px}
+.group-title{font-family:var(--fh);font-size:1.05rem;font-weight:800;color:var(--white);margin-bottom:8px}
+.group-desc{font-size:.845rem;color:var(--gray);line-height:1.65}
+.group-links{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.group-links a{font-size:.76rem;color:var(--accent-l);border:1px solid var(--accent-b);padding:8px 16px;border-radius:4px;text-align:center;transition:background .2s}
+.group-links a:hover{background:var(--accent-dim)}
+/* CTA */
+.cta-section{text-align:center;background:rgba(10,30,53,.8);border-top:1px solid var(--accent-b);padding:88px 6%}
+.cta-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* FOOTER */
+footer{background:#040C17;border-top:1px solid var(--accent-b);padding:40px 6% 24px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red) 0%,var(--accent) 55%,transparent 100%)}
+.foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;margin-bottom:28px}
+.foot-name{font-family:var(--fh);font-weight:800;font-size:.95rem;color:var(--white);margin-bottom:4px}
+.foot-name em{font-style:normal;color:var(--accent-l)}
+.foot-sub{font-size:.62rem;color:var(--gray);font-family:var(--fm);max-width:220px;line-height:1.6}
+.foot-nav h4{font-size:.65rem;color:var(--gray);font-family:var(--fm);letter-spacing:.1em;margin-bottom:10px}
+.foot-nav ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.foot-nav a{font-size:.78rem;color:var(--gray);transition:color .2s}
+.foot-nav a:hover{color:var(--accent-l)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.04);padding-top:18px;display:flex;justify-content:space-between;font-size:.7rem;color:var(--gray);flex-wrap:wrap;gap:6px}
+@media(max-width:860px){.nav-links{display:none}.group-strip{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">🌱</div>
+    <div>
+      <div class="nav-name">GUE <em>Smart Farming</em></div>
+      <div class="nav-sub">Crop Production · Livestock</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-topbar"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="pulse"></span>🇳🇬 RC 9478818 · A GUE GROUP COMPANY</div>
+    <h1>Smart Farming for<br/><em>Nigeria's Future.</em></h1>
+    <p class="hero-sub">GUE Smart Farming Ltd engages in crop production, livestock farming, aquaculture, smart farming technologies, agricultural processing, and export — supplying quality produce for human and animal consumption across Nigeria and beyond.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-p">Get in Touch →</a>
+      <a href="#services" class="btn-g">View Services</a>
+    </div>
+    <div class="pills"><span class="pill">🌾 Crop Production</span><span class="pill">🐄 Livestock Farming</span><span class="pill">🐟 Aquaculture</span><span class="pill">📦 Processing</span><span class="pill">🚜 Smart Technology</span><span class="pill">🌍 Export</span></div>
+  </div>
+</section>
+
+<div class="trust">
+  <span>CAC Registered · RC 9478818</span>
+  <span>Subsidiary of Gue Group Limited</span>
+  <span>Registered 10 April 2026</span>
+  <span>Tax ID: 2620717638582</span>
+</div>
+
+<section id="services">
+  <div class="mono">// What We Do</div>
+  <div class="sh">Our Services</div>
+  <p class="sp">Practical, delivery-focused services rooted in our MEMART objects — built to create real value for clients and communities across Nigeria.</p>
+  <div class="svc-grid">
+        <div class="svc-card" style="--card-color:#1A7A3C" onmouseenter="this.style.setProperty('--bc','#1A7A3C')" onmouseleave="">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#1A7A3C"></div>
+          <div class="svc-icon">🌾</div>
+          <div class="svc-title" style="color:#1A7A3C">Crop Production</div>
+          <p class="svc-desc">Cultivation of grains, vegetables, fruits, and agricultural produce for local supply and export markets.</p>
+        </div>
+        <div class="svc-card" style="--card-color:#1A2B5E" onmouseenter="this.style.setProperty('--bc','#1A2B5E')" onmouseleave="">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#1A2B5E"></div>
+          <div class="svc-icon">🐄</div>
+          <div class="svc-title" style="color:#1A2B5E">Livestock Farming</div>
+          <p class="svc-desc">Poultry, cattle farming, and animal husbandry operations managed for quality yield and sustainable output.</p>
+        </div>
+        <div class="svc-card" style="--card-color:#22C55E" onmouseenter="this.style.setProperty('--bc','#22C55E')" onmouseleave="">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#22C55E"></div>
+          <div class="svc-icon">🐟</div>
+          <div class="svc-title" style="color:#22C55E">Aquaculture</div>
+          <p class="svc-desc">Fish farming operations producing quality seafood for consumption and commercial distribution.</p>
+        </div>
+        <div class="svc-card" style="--card-color:#CC2020" onmouseenter="this.style.setProperty('--bc','#CC2020')" onmouseleave="">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#CC2020"></div>
+          <div class="svc-icon">📦</div>
+          <div class="svc-title" style="color:#CC2020">Processing & Packaging</div>
+          <p class="svc-desc">Processing, packaging, and storage of agricultural products for human and animal consumption.</p>
+        </div>
+        <div class="svc-card" style="--card-color:#1A7A3C" onmouseenter="this.style.setProperty('--bc','#1A7A3C')" onmouseleave="">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#1A7A3C"></div>
+          <div class="svc-icon">🚜</div>
+          <div class="svc-title" style="color:#1A7A3C">Smart Farming Tech</div>
+          <p class="svc-desc">Automation, irrigation systems, and data-driven agricultural solutions for improved yield and efficiency.</p>
+        </div>
+        <div class="svc-card" style="--card-color:#1A2B5E" onmouseenter="this.style.setProperty('--bc','#1A2B5E')" onmouseleave="">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#1A2B5E"></div>
+          <div class="svc-icon">🌍</div>
+          <div class="svc-title" style="color:#1A2B5E">Export & Trade</div>
+          <p class="svc-desc">Export of agricultural products and engagement in regional and international agricultural trade.</p>
+        </div></div>
+</section>
+
+<section id="about" class="alt">
+  <div class="mono">// About</div>
+  <div class="sh">GUE Smart Farming Ltd</div>
+  <p class="sp">GUE Smart Farming Ltd (RC 9478818) is a privately incorporated Nigerian company registered under the Companies and Allied Matters Act 2020, as a subsidiary of Gue Group Limited (RC 7501599). Registered on 10 April 2026 with Tax ID 2620717638582. Our objects are defined in our Memorandum of Association and cover the full range of services shown on this page.</p>
+  <div class="timeline">
+        <div class="tl">
+          <div class="tl-year">2026</div>
+          <div class="tl-body">
+            <div class="tl-dot"></div>
+            <div class="tl-co">Gue Smart Farming Ltd</div>
+            <div class="tl-role">RC 9478818 · APRIL 2026</div>
+            <div class="tl-desc">Incorporated as a private limited company under CAMA 2020, as a subsidiary of Gue Group Limited (RC 7501599). Objects: crop production, livestock, aquaculture, processing, smart farming, and export.</div>
+          </div>
+        </div></div>
+</section>
+
+<div class="group-strip">
+  <div style="font-size:1.8rem">🏛️</div>
+  <div style="flex:1">
+    <div class="group-label">// PART OF THE GROUP</div>
+    <div class="group-title">A Subsidiary of Gue Group Limited</div>
+    <p class="group-desc">GUE Smart Farming Ltd operates under Gue Group Limited (RC 7501599), alongside Gue Cyber, GUE Engineering, GUE Realty, GUE Smart Farming, GUE Industrial Parks, GUE Educational, and GUE Mobility.</p>
+  </div>
+  <div class="group-links">
+    <a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group →</a>
+    <a href="https://www.guecyber.ng" target="_blank" rel="noreferrer">Gue Cyber →</a>
+  </div>
+</div>
+
+<section id="contact" class="cta-section">
+  <div class="mono" style="display:block;text-align:center;border-bottom:none">// Get in Touch</div>
+  <div class="sh" style="text-align:center">Ready to Work With Us?</div>
+  <p class="sp" style="text-align:center;margin:0 auto 32px">Contact us to discuss your requirements — we will tell you honestly whether we are the right fit.</p>
+  <div class="cta-actions">
+    <a href="mailto:info@guesmartfarming.com" class="btn-p">📧 info@guesmartfarming.com</a>
+    <a href="https://www.guegroup.com" target="_blank" rel="noreferrer" class="btn-g">Visit Gue Group →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-top">
+    <div>
+      <div class="foot-name">GUE <em>Smart Farming</em></div>
+      <div class="foot-sub">Crop Production · Livestock · Aquaculture · Smart Farming · Subsidiary of Gue Group Limited</div>
+    </div>
+    <div class="foot-nav">
+      <h4>COMPANY</h4>
+      <ul><li><a href="#about">About</a></li><li><a href="#services">Services</a></li><li><a href="#history">History</a></li><li><a href="#contact">Contact</a></li></ul>
+    </div>
+    <div class="foot-nav">
+      <h4>GUE GROUP</h4>
+      <ul>
+        <li><a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group Limited</a></li>
+        <li><a href="https://www.guecyber.ng" target="_blank" rel="noreferrer">Gue Cyber Nigeria</a></li>
+        <li><a href="https://www.guecyber.com" target="_blank" rel="noreferrer">Gue Cyber Belgium</a></li>
+        <li><a href="https://www.guerealty.com" target="_blank" rel="noreferrer">Gue Realty</a></li>
+      </ul>
+    </div>
+    <div class="foot-nav">
+      <h4>LEGAL</h4>
+      <ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 GUE Smart Farming Ltd · RC 9478818 · Tax ID: 2620717638582 · Subsidiary of Gue Group Limited (RC 7501599) · Nigeria</span>
+    <span><a href="mailto:info@guesmartfarming.com" style="color:var(--gray)">info@guesmartfarming.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,170 +1,140 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
-import { contactDetails, shopProducts, websiteSections } from "./site-data";
-import { clearSavedCart, getSavedCart, saveCart } from "./lib/cart";
-
-function formatNaira(amount) {
-  return new Intl.NumberFormat("en-NG").format(amount);
-}
+import Link from "next/link";
 
 export default function HomeClient() {
-  const router = useRouter();
-  const [cart, setCart] = useState([]);
-  const [cartReady, setCartReady] = useState(false);
-
-  useEffect(() => {
-    setCart(getSavedCart());
-    setCartReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (cartReady) {
-      saveCart(cart);
-    }
-  }, [cart, cartReady]);
-
-  function addToCart(product) {
-    setCart((current) => [...current, product]);
-  }
-
-  function clearCart() {
-    setCart([]);
-    clearSavedCart();
-  }
-
-  function checkout() {
-    if (!cart.length) {
-      return;
-    }
-
-    router.push("/checkout");
-  }
-
-  const cartSummary = useMemo(() => {
-    return cart.reduce((acc, item) => {
-      const existing = acc.find((entry) => entry.id === item.id);
-
-      if (existing) {
-        existing.quantity += 1;
-      } else {
-        acc.push({ ...item, quantity: 1 });
-      }
-
-      return acc;
-    }, []);
-  }, [cart]);
-
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
-
   return (
-    <div className="space-y-10">
-      <section className="page-hero home-hero">
-        <div className="page-hero__content">
-          <p className="eyebrow">Home</p>
-          <h2>Building the Future of Sustainable Agriculture in Nigeria</h2>
-        </div>
-      </section>
-
-      <section className="site-section" id="about">
-        <div className="section-heading">
-          <p className="eyebrow">About us</p>
-          <h2 className="section-title">Integrated agriculture, built as one system</h2>
-        </div>
-        <p className="section-copy max-w-4xl">
-          Gue Smart Farming Limited is an integrated agro-industrial company based in Nigeria,
-          focused on feed production, livestock farming, and organic fertilizer production.
-          We operate a circular system where feed, animals, and fertilizer work together for
-          maximum efficiency.
-        </p>
-      </section>
-
-      {websiteSections.map((section) => (
-        <section key={section.id} className="site-section" id={section.id}>
-          <div className="section-heading">
-            <h2 className="section-title">{section.title}</h2>
-          </div>
-
-          {section.image ? <img className="showcase-image" src={section.image} alt={section.imageAlt} /> : null}
-
-          <div className="content-grid">
-            {section.cards.map((card) => (
-              <article key={card.title} className="feature-card">
-                <h3>{card.title}</h3>
-                <p>{card.description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ))}
-
-      <section className="site-section" id="shop">
-        <div className="section-heading">
-          <h2 className="section-title">Feed Shop</h2>
-        </div>
-        <p className="section-intro">Order directly from our website and receive confirmation instantly.</p>
-
-        <div className="product-grid">
-          {shopProducts.map((product) => (
-            <article key={product.id} className="product-card">
-              <div className={`label-preview ${product.previewClass}`} aria-hidden="true" />
-              <h3>{product.name}</h3>
-              <p className="price">N{formatNaira(product.price)}</p>
-              <button className="btn" type="button" onClick={() => addToCart(product)}>
-                Add to Cart
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="site-section" id="cart">
-        <div className="section-heading">
-          <h2 className="section-title">Your Cart</h2>
-        </div>
-
-        <div className="cart">
-          {cartSummary.length ? (
-            <>
-              {cartSummary.map((item) => (
-                <div key={item.id} className="cart-item">
-                  <span>{item.name} x {item.quantity}</span>
-                  <strong>N{formatNaira(item.price * item.quantity)}</strong>
-                </div>
-              ))}
-              <div className="cart-total">Total: N{formatNaira(total)}</div>
-            </>
-          ) : (
-            <p>No items yet.</p>
-          )}
-        </div>
-
-        <div className="cart-actions">
-          <button className="btn" type="button" onClick={checkout} disabled={!cart.length}>
-            Checkout
-          </button>
-          <button className="btn btn-outline" type="button" onClick={clearCart}>Clear Cart</button>
-        </div>
-
-        {!cart.length ? (
-          <p className="mt-3 text-sm text-slate-600">
-            Add products to continue to secure checkout.
+    <div className="brand-home">
+      <section className="brand-hero">
+        <div className="brand-hero-bg" />
+        <div className="brand-hero-topbar" />
+        <div className="brand-hero-grid" />
+        <div className="brand-hero-inner">
+          <p className="brand-eyebrow"><span className="brand-pulse" />NIGERIA | RC 9478818 | A GUE GROUP COMPANY</p>
+          <h1>
+            Smart Farming for
+            <span> Nigeria&apos;s Future.</span>
+          </h1>
+          <p className="brand-hero-sub">
+            GUE Smart Farming Ltd engages in crop production, livestock farming, aquaculture,
+            smart farming technologies, agricultural processing, and export, supplying quality
+            produce for human and animal consumption across Nigeria and beyond.
           </p>
-        ) : null}
+          <div className="brand-actions">
+            <Link href="/contact" className="brand-btn">Get in Touch</Link>
+            <Link href="/feed" className="brand-btn brand-btn-ghost">View Services</Link>
+          </div>
+          <div className="brand-pills">
+            <span>Crop Production</span>
+            <span>Livestock Farming</span>
+            <span>Aquaculture</span>
+            <span>Processing</span>
+            <span>Smart Technology</span>
+            <span>Export</span>
+          </div>
+        </div>
       </section>
 
-      <section className="site-section" id="contact">
-        <div className="section-heading">
-          <h2 className="section-title">Contact Us</h2>
+      <div className="brand-trust">
+        <span>CAC Registered | RC 9478818</span>
+        <span>Subsidiary of Gue Group Limited</span>
+        <span>Registered 10 April 2026</span>
+        <span>Tax ID: 2620717638582</span>
+      </div>
+
+      <section id="about" className="brand-section brand-section-alt">
+        <p className="brand-kicker">ABOUT</p>
+        <h2>GUE Smart Farming Ltd</h2>
+        <p className="brand-lead">
+          GUE Smart Farming Ltd (RC 9478818) is a privately incorporated Nigerian company
+          and a subsidiary of Gue Group Limited (RC 7501599). Registered on 10 April 2026,
+          we operate across crop production, livestock, aquaculture, processing, smart farming,
+          and export.
+        </p>
+
+        <div className="brand-timeline">
+          <div className="brand-timeline-year">2026</div>
+          <div className="brand-timeline-card">
+            <h3>Gue Smart Farming Ltd</h3>
+            <p>RC 9478818 | April 2026</p>
+            <p>
+              Incorporated under CAMA 2020 to deliver integrated agricultural systems
+              for sustainable growth.
+            </p>
+            <Link href="/about" className="brand-inline-link">Read full company profile</Link>
+          </div>
         </div>
-        <p>Address: {contactDetails.address}</p>
-        <p>Phone: <a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a></p>
-        <p>Email: <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a></p>
-        <div className="contact-actions">
-          <a className="btn" href={contactDetails.whatsappHref} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
-          <a className="btn btn-outline" href={contactDetails.emailHref}>Send Email</a>
-          <a className="btn btn-outline" href={contactDetails.mapHref} target="_blank" rel="noreferrer">Open Map</a>
+      </section>
+
+      <section className="brand-section" id="services">
+        <p className="brand-kicker">WHAT WE DO</p>
+        <h2>Our Services</h2>
+        <p className="brand-lead">
+          Practical, delivery-focused services rooted in our MEMART objects and built to
+          create real value for clients and communities.
+        </p>
+
+        <div className="brand-service-grid">
+          <article className="brand-service-card brand-service-tone-0">
+            <h3>Crop Production</h3>
+            <p>Cultivation of grains, vegetables, fruits, and agricultural produce for local supply and export.</p>
+          </article>
+          <article className="brand-service-card brand-service-tone-1">
+            <h3>Livestock Farming</h3>
+            <p>Poultry, cattle farming, and animal husbandry operations managed for quality yield.</p>
+          </article>
+          <article className="brand-service-card brand-service-tone-2">
+            <h3>Aquaculture</h3>
+            <p>Fish farming operations producing quality seafood for consumption and distribution.</p>
+          </article>
+          <article className="brand-service-card brand-service-tone-3">
+            <h3>Processing & Packaging</h3>
+            <p>Processing, packaging, and storage of agricultural products for human and animal consumption.</p>
+          </article>
+          <article className="brand-service-card brand-service-tone-0">
+            <h3>Smart Farming Tech</h3>
+            <p>Automation, irrigation systems, and data-driven solutions for improved farm efficiency.</p>
+          </article>
+          <article className="brand-service-card brand-service-tone-1">
+            <h3>Export & Trade</h3>
+            <p>Export of agricultural products and regional and international agricultural trade operations.</p>
+          </article>
+        </div>
+
+        <div className="brand-actions">
+          <Link href="/feed" className="brand-btn">Feed Mill</Link>
+          <Link href="/farm" className="brand-btn brand-btn-ghost">Farm</Link>
+          <Link href="/fertilizer" className="brand-btn brand-btn-ghost">Fertilizer</Link>
+          <Link href="/shop" className="brand-btn brand-btn-ghost">Shop</Link>
+        </div>
+      </section>
+
+      <section className="brand-group-strip">
+        <div className="brand-group-body">
+          <p className="brand-kicker">PART OF THE GROUP</p>
+          <h3>A Subsidiary of Gue Group Limited</h3>
+          <p>
+            GUE Smart Farming operates under Gue Group Limited alongside Gue Cyber,
+            GUE Engineering, GUE Realty, GUE Educational, GUE Mobility, and GUE Industrial Parks.
+          </p>
+        </div>
+        <div className="brand-group-links">
+          <a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group</a>
+          <a href="https://www.guecyber.ng" target="_blank" rel="noreferrer">Gue Cyber</a>
+        </div>
+      </section>
+
+      <section className="brand-section brand-contact" id="contact">
+        <p className="brand-kicker">GET IN TOUCH</p>
+        <h2>Ready to Work With Us?</h2>
+        <p className="brand-lead">
+          Contact us to discuss your requirements and receive a practical response.
+        </p>
+
+        <div className="brand-actions brand-center">
+          <Link className="brand-btn" href="/contact">Contact Page</Link>
+          <Link className="brand-btn brand-btn-ghost" href="/shop">Open Shop</Link>
+          <Link className="brand-btn brand-btn-ghost" href="/portal">Farmer Portal</Link>
         </div>
       </section>
     </div>

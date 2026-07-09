@@ -28,7 +28,7 @@ export default function ProtectedShell({
 
   if (!loaded) {
     return (
-      <section className="space-y-4">
+      <section className="brand-page-shell brand-page-flow">
         <h2 className="section-title">Loading...</h2>
       </section>
     );
@@ -36,7 +36,7 @@ export default function ProtectedShell({
 
   if (!session) {
     return (
-      <section className="space-y-6">
+      <section className="brand-page-shell brand-page-flow">
         <div className="access-card">
           <h2>{title || "Access Required"}</h2>
           {description ? <p>{description}</p> : null}
@@ -52,7 +52,7 @@ export default function ProtectedShell({
 
   if (!roleAllowed) {
     return (
-      <section className="space-y-6">
+      <section className="brand-page-shell brand-page-flow">
         <div className="access-card">
           <h2>Access denied</h2>
           <p>Your current session does not have access to this area.</p>

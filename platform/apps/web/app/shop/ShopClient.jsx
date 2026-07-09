@@ -122,7 +122,7 @@ export default function ShopClient() {
   }, [cart]);
 
   return (
-    <section className="space-y-8">
+    <section className="brand-page-shell brand-page-flow">
       <div className="page-hero compact-hero">
         <div className="page-hero__content">
           <p className="eyebrow">Shop</p>
@@ -148,9 +148,9 @@ export default function ShopClient() {
               {statusMessage}
             </div>
           ) : null}
-          <div className="product-grid">
+          <div className="product-grid shop-product-grid">
             {products.map((product) => (
-              <article key={product.id} className="product-card">
+              <article key={product.id} className="product-card shop-product-card">
                 <div className={`label-preview ${product.previewClass}`} aria-hidden="true" />
                 <h3>{product.name}</h3>
                 <p className="price">N{formatNaira(product.price)}</p>
@@ -200,8 +200,8 @@ export default function ShopClient() {
             <p className="text-sm text-slate-600">Add products to continue to secure checkout.</p>
           ) : null}
 
-          <div className="contact-card">
-            <h4>Order support</h4>
+          <div className="contact-card support-panel">
+            <h4 className="support-panel__title">Order support</h4>
             <p>{contactDetails.address}</p>
             <a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a>
             <a href={contactDetails.emailHref}>Send Email</a>

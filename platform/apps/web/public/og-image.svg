@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Gue Smart Farming Limited">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F1A3A"/>
+      <stop offset="65%" stop-color="#123025"/>
+      <stop offset="100%" stop-color="#1A7A3C"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CC2020"/>
+      <stop offset="55%" stop-color="#1A7A3C"/>
+      <stop offset="100%" stop-color="#1A2B5E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#line)"/>
+
+  <g fill="none" stroke="rgba(34,197,94,0.22)">
+    <path d="M0 140H1200"/>
+    <path d="M0 280H1200"/>
+    <path d="M0 420H1200"/>
+    <path d="M0 560H1200"/>
+    <path d="M180 0V630"/>
+    <path d="M360 0V630"/>
+    <path d="M540 0V630"/>
+    <path d="M720 0V630"/>
+    <path d="M900 0V630"/>
+    <path d="M1080 0V630"/>
+  </g>
+
+  <text x="90" y="210" font-family="Syne, Inter, Arial, sans-serif" font-size="64" font-weight="800" fill="#F0F6FF">
+    GUE Smart Farming Limited
+  </text>
+  <text x="90" y="275" font-family="Inter, Arial, sans-serif" font-size="30" fill="#C4D4E8">
+    Crop Production · Livestock · Aquaculture · Smart Farming
+  </text>
+  <text x="90" y="340" font-family="JetBrains Mono, monospace" font-size="24" fill="#22C55E">
+    RC 9478818 · Subsidiary of Gue Group Limited
+  </text>
+  <text x="90" y="400" font-family="Inter, Arial, sans-serif" font-size="24" fill="#D3E2F4">
+    www.guesmartfarming.com
+  </text>
+</svg>

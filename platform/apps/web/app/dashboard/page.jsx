@@ -1,12 +1,24 @@
 import ProtectedShell from "../components/ProtectedShell";
 
+export const metadata = {
+  title: "Dashboard",
+  description: "Protected account dashboard for operational and financial visibility.",
+  alternates: {
+    canonical: "/dashboard"
+  },
+  robots: {
+    index: false,
+    follow: false
+  }
+};
+
 export default function DashboardPage() {
   return (
     <ProtectedShell
       title="Access Required"
       allowedRoles={["customer", "farmer", "staff", "admin"]}
     >
-      <section className="space-y-4">
+      <section className="brand-page-shell brand-page-flow">
         <h2 className="text-3xl font-bold text-gue-deep">Account Dashboard</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <article className="card">

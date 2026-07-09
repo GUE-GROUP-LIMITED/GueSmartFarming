@@ -131,7 +131,7 @@ export default function CheckoutClient() {
   }
 
   return (
-    <section className="space-y-8">
+    <section className="brand-page-shell brand-page-flow">
       <div className="page-hero compact-hero">
         <div className="page-hero__content">
           <p className="eyebrow">Checkout</p>
@@ -160,7 +160,7 @@ export default function CheckoutClient() {
           <h3>Your cart is empty</h3>
           <p className="section-copy">Add products before proceeding to checkout.</p>
           <div className="hero-actions">
-            <Link href="/#shop" className="btn">Browse Products</Link>
+            <Link href="/shop" className="btn">Browse Products</Link>
             <Link href="/shop" className="btn btn-outline">Open Shop Page</Link>
           </div>
         </article>
