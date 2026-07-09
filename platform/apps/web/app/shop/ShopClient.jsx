@@ -73,7 +73,7 @@ export default function ShopClient() {
         }
       } catch {
         if (active) {
-          setStatusMessage("Live catalog is unavailable. Showing local product seed data.");
+          setStatusMessage("Our live catalog is temporarily unavailable. Showing our standard product list.");
         }
       } finally {
         if (active) {
@@ -123,26 +123,19 @@ export default function ShopClient() {
 
   return (
     <section className="brand-page-shell brand-page-flow">
-      <div className="page-hero compact-hero">
-        <div className="page-hero__content">
-          <p className="eyebrow">Shop</p>
-          <h2>Feed shop ready for direct orders</h2>
-          <p>
-            We started this module from the existing website shop experience so ordering and product
-            presentation already match the public-facing brand.
-          </p>
-        </div>
+      <p className="eyebrow shop-top-eyebrow">Shop</p>
+      <div className="page-hero compact-hero shop-hero" aria-hidden="true" />
+
+      <div className="shop-intro">
+        <h2>Order quality feed and fertilizer direct from the farm</h2>
+        <p>
+          Browse trusted farm products, check your cart, and place an order with support from Gue
+          Smart Farming.
+        </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
         <div className="space-y-6">
-          <div>
-            <h3 className="section-title">Available products</h3>
-            <p className="section-copy">
-              Product cards are now loaded from the ecommerce API with local fallback when the
-              service is offline.
-            </p>
-          </div>
           {statusMessage ? (
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
               {statusMessage}
@@ -160,13 +153,13 @@ export default function ShopClient() {
               </article>
             ))}
           </div>
-          {isLoadingProducts ? <p className="text-sm text-slate-500">Loading products from API...</p> : null}
+          {isLoadingProducts ? <p className="text-sm text-slate-500">Loading products...</p> : null}
         </div>
 
         <aside className="cart-panel">
           <div>
             <h3 className="section-title">Your Cart</h3>
-            <p className="section-copy">Review items here, then complete secure checkout with your account.</p>
+            <p className="section-copy">Review items here, then complete checkout with your account.</p>
           </div>
 
           <div className="cart-box">
@@ -197,7 +190,7 @@ export default function ShopClient() {
           </div>
 
           {!cart.length ? (
-            <p className="text-sm text-slate-600">Add products to continue to secure checkout.</p>
+            <p className="text-sm text-slate-600">Add products to continue to checkout.</p>
           ) : null}
 
           <div className="contact-card support-panel">

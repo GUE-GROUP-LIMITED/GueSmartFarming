@@ -16,9 +16,8 @@ export default function HomeClient() {
             <span> Nigeria&apos;s Future.</span>
           </h1>
           <p className="brand-hero-sub">
-            GUE Smart Farming Ltd engages in crop production, livestock farming, aquaculture,
-            smart farming technologies, agricultural processing, and export, supplying quality
-            produce for human and animal consumption across Nigeria and beyond.
+            GUE Smart Farming Ltd provides reliable agricultural products and services across crop
+            production, livestock, aquaculture, fertilizer, feed, and farm supply.
           </p>
           <div className="brand-actions">
             <Link href="/contact" className="brand-btn">Get in Touch</Link>
@@ -70,8 +69,8 @@ export default function HomeClient() {
         <p className="brand-kicker">WHAT WE DO</p>
         <h2>Our Services</h2>
         <p className="brand-lead">
-          Practical, delivery-focused services rooted in our MEMART objects and built to
-          create real value for clients and communities.
+          Practical farming services designed to support growers, livestock owners, and buyers
+          with dependable products and real-world support.
         </p>
 
         <div className="brand-service-grid">

@@ -3,7 +3,7 @@ import { websiteSections } from "../site-data";
 export const metadata = {
   title: "Farm",
   description:
-    "Integrated farm operations including poultry units, fish ponds, and piggery systems at Gue Smart Farming.",
+    "Explore poultry, fish, and pig farming services from Gue Smart Farming.",
   alternates: {
     canonical: "/farm"
   }

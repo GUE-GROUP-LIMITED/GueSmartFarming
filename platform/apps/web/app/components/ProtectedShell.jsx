@@ -38,7 +38,7 @@ export default function ProtectedShell({
     return (
       <section className="brand-page-shell brand-page-flow">
         <div className="access-card">
-          <h2>{title || "Access Required"}</h2>
+          <h2>{title || "Sign in to continue"}</h2>
           {description ? <p>{description}</p> : null}
           <p>Sign in to continue.</p>
           <div className="hero-actions">
@@ -54,8 +54,8 @@ export default function ProtectedShell({
     return (
       <section className="brand-page-shell brand-page-flow">
         <div className="access-card">
-          <h2>Access denied</h2>
-          <p>Your current session does not have access to this area.</p>
+          <h2>This area is for approved accounts</h2>
+          <p>Your current account does not have access to this area.</p>
           <div className="hero-actions">
             <Link href="/account" className="btn">Switch Account</Link>
             <Link href="/" className="btn btn-outline">Back to Home</Link>

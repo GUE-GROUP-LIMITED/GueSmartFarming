@@ -49,7 +49,7 @@ export default function SiteHeaderNav() {
   return (
     <nav className="mock-nav" aria-label="Primary">
       <Link href="/" className="mock-nav-brand" aria-label="Gue Smart Farming home">
-        <span className="mock-nav-logo" aria-hidden="true">🌱</span>
+        <img className="mock-nav-logo" src="/logo.png" alt="Gue Smart Farming logo" />
         <span className="mock-nav-brand-text">
           <span className="mock-nav-name">GUE <em>Smart Farming</em></span>
           <span className="mock-nav-sub">Crop Production · Livestock</span>

@@ -3,7 +3,7 @@ import { websiteSections } from "../site-data";
 export const metadata = {
   title: "Feed Mill",
   description:
-    "Explore Gue Smart Farming feed mill products including poultry, fish, and pig feed formulations.",
+    "Explore Gue Smart Farming feed mill products for poultry, fish, and pigs.",
   alternates: {
     canonical: "/feed"
   }

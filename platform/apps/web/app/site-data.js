@@ -7,15 +7,15 @@ export const websiteSections = [
     cards: [
       {
         title: "Poultry Feed",
-        description: "Starter, Grower, Finisher and Layer feeds produced from local Benue raw materials."
+        description: "Starter, grower, finisher, and layer feeds made from carefully selected local ingredients."
       },
       {
         title: "Fish Feed",
-        description: "Floating and sinking feeds for catfish and tilapia farming systems."
+        description: "Floating and sinking feeds for catfish and tilapia farming."
       },
       {
         title: "Pig Feed",
-        description: "High-protein formulations for fast growth and commercial pig farming."
+        description: "High-protein feed designed to support healthy growth in pigs."
       }
     ]
   },
@@ -25,15 +25,15 @@ export const websiteSections = [
     cards: [
       {
         title: "Poultry Units",
-        description: "Broilers and layers for both production testing and commercial sales."
+        description: "Broilers and layers raised for dependable farm supply and local market demand."
       },
       {
         title: "Fish Ponds",
-        description: "Catfish production with controlled feeding and water recycling systems."
+        description: "Catfish ponds managed with careful feeding and clean water practices."
       },
       {
         title: "Piggery",
-        description: "Modern pig farming system for fast-growing livestock production."
+        description: "Well-managed pig housing for healthy livestock and steady supply."
       }
     ]
   },
@@ -43,15 +43,15 @@ export const websiteSections = [
     cards: [
       {
         title: "Manure Recycling",
-        description: "We convert animal waste into high-quality organic fertilizer."
+        description: "We turn animal waste into high-quality organic fertilizer."
       },
       {
         title: "Compost Products",
-        description: "Eco-friendly soil enhancers for crop farmers."
+        description: "Eco-friendly soil products that help crops grow stronger."
       },
       {
         title: "Bio Fertilizer",
-        description: "Processed nutrient-rich fertilizer for improved crop yield."
+        description: "Nutrient-rich fertilizer for healthier crops and better harvests."
       }
     ]
   }

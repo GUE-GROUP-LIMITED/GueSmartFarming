@@ -59,7 +59,7 @@ export default function PortalClient() {
         setInvoices(Array.isArray(invoicesPayload) ? invoicesPayload : []);
       } catch {
         if (active) {
-          setError("Portal data is unavailable for this account. Confirm API is running and your role is farmer.");
+          setError("Your account details are temporarily unavailable. Please sign in again or contact support.");
         }
       } finally {
         if (active) {
@@ -120,7 +120,7 @@ export default function PortalClient() {
       <div className="page-hero compact-hero">
         <div className="page-hero__content">
           <p className="eyebrow">Farmer portal</p>
-          <h2>Account, feed records, and order visibility in one place</h2>
+          <h2>Account, feed records, and order history in one place</h2>
           <p>
             Signed-in farmers can review their profile details, invoices, and order history here.
           </p>
@@ -156,7 +156,7 @@ export default function PortalClient() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <article className="card space-y-3">
-          <h3 className="text-xl font-semibold text-gue-deep">Profile Features</h3>
+          <h3 className="text-xl font-semibold text-gue-deep">Profile Details</h3>
           {profile?.features?.length ? (
             <ul className="space-y-2 text-sm text-slate-700">
               {profile.features.map((feature) => (
@@ -164,7 +164,7 @@ export default function PortalClient() {
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-slate-600">No feature data available.</p>
+            <p className="text-sm text-slate-600">No account details available yet.</p>
           )}
         </article>
 
@@ -185,7 +185,7 @@ export default function PortalClient() {
               ))}
             </div>
           ) : (
-            <p className="text-sm text-slate-600">No invoice data available.</p>
+            <p className="text-sm text-slate-600">No invoice records available yet.</p>
           )}
         </article>
       </div>

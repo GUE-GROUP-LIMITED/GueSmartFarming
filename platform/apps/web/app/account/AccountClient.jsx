@@ -6,8 +6,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { getClientSession } from "../lib/session";
 
 const roleDescriptions = {
-  customer: "Buy products and keep a cart tied to your account.",
-  farmer: "Review farmer account records, invoices, and orders."
+  customer: "Shop products and keep your order history in one place.",
+  farmer: "Review your records, invoices, and farm orders."
 };
 
 const publicRoles = ["customer", "farmer"];
@@ -181,7 +181,7 @@ export default function AccountClient() {
         <div className="page-hero__content">
           <p className="eyebrow">Account</p>
           <h2>Create account or sign in</h2>
-          <p>Your account is stored on the server, and your cart stays saved while you do it.</p>
+          <p>Your details stay linked to your account, and your cart stays saved while you continue.</p>
         </div>
       </div>
 
@@ -260,7 +260,7 @@ export default function AccountClient() {
 
             <div>
               <label className="block text-sm font-semibold text-slate-700" htmlFor="role">
-                Role
+                Account type
               </label>
               <select
                 id="role"
@@ -278,7 +278,7 @@ export default function AccountClient() {
               {authMode === "create" ? (
                 <p className="mt-2 text-sm text-slate-600">{roleDescriptions[role]}</p>
               ) : (
-                <p className="mt-2 text-sm text-slate-600">Role is selected during account creation.</p>
+                <p className="mt-2 text-sm text-slate-600">Choose the account type that fits how you buy from us.</p>
               )}
             </div>
 
@@ -298,8 +298,8 @@ export default function AccountClient() {
             <div className="space-y-3 text-sm text-slate-700">
               <p><strong>Name:</strong> {session.displayName}</p>
               <p><strong>Email:</strong> {session.email}</p>
-              <p><strong>Role:</strong> {session.role}</p>
-              <p><strong>User ID:</strong> {session.userId}</p>
+              <p><strong>Account type:</strong> {session.role}</p>
+              <p><strong>Account reference:</strong> {session.userId}</p>
               <div className="hero-actions">
                 <button className="btn btn-outline" type="button" onClick={handleSignOut}>Sign Out</button>
               </div>
@@ -311,7 +311,7 @@ export default function AccountClient() {
           {session ? (
             <div className="hero-actions">
               <Link href="/portal" className="btn btn-outline">Continue</Link>
-              <Link href="/dashboard" className="btn btn-outline">Open Account Area</Link>
+              <Link href="/dashboard" className="btn btn-outline">Open Account Summary</Link>
             </div>
           ) : null}
         </article>

@@ -131,7 +131,10 @@ export default function RootLayout({ children }) {
           <div className="site-footer__inner">
             <div className="site-footer__top">
               <div>
-                <div className="site-footer__brand">GUE <em>Smart Farming</em></div>
+                <div className="site-footer__brand-wrap">
+                  <img className="site-footer__brand-logo" src="/logo.png" alt="Gue Smart Farming logo" />
+                  <div className="site-footer__brand">GUE <em>Smart Farming</em></div>
+                </div>
                 <p className="site-footer__brand-sub">
                   Crop Production · Livestock · Aquaculture · Smart Farming · Subsidiary of Gue Group Limited
                 </p>

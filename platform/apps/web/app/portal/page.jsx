@@ -2,7 +2,7 @@ import PortalClient from "./PortalClient";
 
 export const metadata = {
   title: "Farmer Portal",
-  description: "Secure farmer portal for account profile, invoices, and order visibility.",
+  description: "Farmer portal for account details, invoices, and order history.",
   alternates: {
     canonical: "/portal"
   },

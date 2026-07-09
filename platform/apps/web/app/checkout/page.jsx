@@ -2,7 +2,7 @@ import CheckoutClient from "./CheckoutClient";
 
 export const metadata = {
   title: "Checkout",
-  description: "Secure checkout for feed and fertilizer orders.",
+  description: "Checkout for feed and fertilizer orders.",
   alternates: {
     canonical: "/checkout"
   },

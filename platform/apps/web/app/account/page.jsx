@@ -3,7 +3,7 @@ import AccountClient from "./AccountClient";
 
 export const metadata = {
   title: "Account",
-  description: "Sign in or create a customer or farmer account.",
+  description: "Sign in or create an account to place orders and view your records.",
   alternates: {
     canonical: "/account"
   },
@@ -15,7 +15,7 @@ export const metadata = {
 
 export default function AccountPage() {
   return (
-    <Suspense fallback={<div className="text-sm text-slate-600">Loading account...</div>}>
+    <Suspense fallback={<div className="text-sm text-slate-600">Loading account details...</div>}>
       <AccountClient />
     </Suspense>
   );
