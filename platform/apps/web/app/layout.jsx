@@ -2,6 +2,7 @@ import "./globals.css";
 import Link from "next/link";
 import Script from "next/script";
 import SiteHeaderNav from "./components/SiteHeaderNav";
+import GsapMotion from "./components/GsapMotion";
 import { IconChat, IconMail, IconPhone, IconPin } from "./components/GueIcons";
 import { contactDetails } from "./site-data";
 
@@ -196,6 +197,8 @@ export default function RootLayout({ children }) {
             </div>
           </div>
         </footer>
+
+        <GsapMotion />
 
         {gaMeasurementId ? (
           <>

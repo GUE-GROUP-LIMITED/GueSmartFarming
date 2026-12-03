@@ -310,52 +310,36 @@ export default function HomeClient() {
           </Link>
         </div>
         <div className="fr">
-          <div className="cols">
+          <div className="cols" style={{ alignItems: "center" }}>
             <div>
-              <h4>Quick Link</h4>
-              <ul>
-                <li><Link href="/">Home</Link></li>
-                <li><a href="#about">About us</a></li>
-                <li><a href="#products">Products</a></li>
-                <li><a href="#why">Why Choose us</a></li>
-                <li><a href="#testimonial">Trusted &amp; Registered</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4>Contact</h4>
+              <h4>Reach Us Directly</h4>
               <ul>
                 <li><IconPhone />{contactDetails.phoneLabel}</li>
                 <li><IconMail />{contactDetails.email}</li>
                 <li><IconPin />{contactDetails.address}</li>
+                <li>Mon – Sat · 8:00am – 6:00pm</li>
               </ul>
             </div>
-            <div>
-              <h4>Resource</h4>
-              <ul>
-                <li><Link href="/privacy">Privacy &amp; Policy</Link></li>
-                <li><Link href="/terms">Terms &amp; Condition</Link></li>
-                <li><Link href="/portal">Farmer Portal</Link></li>
-              </ul>
-            </div>
-          </div>
-          <div className="soc">
-            <i className="bl l" />
-            <i className="bl r" />
-            <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
-              <IconChat />
-            </a>
-            <a href={contactDetails.emailHref} aria-label="Email">
-              <IconMail />
-            </a>
-            <a href={contactDetails.phoneHref} aria-label="Phone">
-              <IconPhone />
-            </a>
-            <a href={contactDetails.mapHref} target="_blank" rel="noreferrer" aria-label="Open map">
-              <IconPin />
-            </a>
-            <div className="cp">
-              ©Copyright GUE Smart Farming Ltd. All rights reserved. {new Date().getFullYear()} · RC
-              9478818 · Subsidiary of Gue Group Limited
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "14px" }}>
+              <div className="soc" style={{ marginTop: 0 }}>
+                <i className="bl l" />
+                <i className="bl r" />
+                <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                  <IconChat />
+                </a>
+                <a href={contactDetails.emailHref} aria-label="Email">
+                  <IconMail />
+                </a>
+                <a href={contactDetails.phoneHref} aria-label="Phone">
+                  <IconPhone />
+                </a>
+                <a href={contactDetails.mapHref} target="_blank" rel="noreferrer" aria-label="Open map">
+                  <IconPin />
+                </a>
+              </div>
+              <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)", textAlign: "right" }}>
+                We typically reply within a few hours during working days.
+              </p>
             </div>
           </div>
         </div>

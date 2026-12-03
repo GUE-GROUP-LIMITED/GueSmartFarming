@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSavedCart } from "../lib/cart";
-import { IconArrow, IconCart, IconMenu, IconSearch } from "./GueIcons";
+import { IconArrow, IconCart, IconMenu, IconSearch, IconUser } from "./GueIcons";
 
 const nav = [
   { href: "/", label: "Home" },
@@ -63,11 +63,19 @@ export default function SiteHeaderNav() {
             </Link>
           </li>
         ))}
+        <li className="mobile-only">
+          <Link href="/account" onClick={() => setMenuOpen(false)}>
+            Sign In / Sign Up
+          </Link>
+        </li>
       </ul>
 
       <div className="tools">
         <Link href="/shop" className="ib" aria-label="Search products">
           <IconSearch />
+        </Link>
+        <Link href="/account" className="ib" aria-label="Sign in or create account">
+          <IconUser />
         </Link>
         <Link href="/shop" className="ib" aria-label={`${cartCount} items in cart`}>
           <IconCart />
