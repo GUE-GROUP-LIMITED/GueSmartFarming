@@ -18,14 +18,6 @@ import {
   IconSparkle
 } from "./components/GueIcons";
 
-const productDescriptions = {
-  starter: "High-protein starter feed for strong, healthy chick growth.",
-  grower: "Balanced nutrition for steady weight gain and flock health.",
-  fish: "Floating feed formulated for catfish and tilapia farming.",
-  pig: "High-protein feed supporting healthy pig growth.",
-  fertilizer: "Organic manure that nourishes soil and strengthens crops."
-};
-
 const features = [
   {
     icon: IconLeafBig,
@@ -194,7 +186,7 @@ export default function HomeClient() {
                 <span>{product.name}</span>
                 <span>N{formatNaira(product.price)}</span>
               </div>
-              <p>{productDescriptions[product.id] || "Quality farm product from Gue Smart Farming."}</p>
+              <p>{product.description || "Quality farm product from Gue Smart Farming."}</p>
             </article>
           ))}
           <article>

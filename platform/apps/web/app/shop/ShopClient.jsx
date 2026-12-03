@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { contactDetails, shopProducts } from "../site-data";
 import { clearSavedCart, getSavedCart, saveCart } from "../lib/cart";
+import { IconCart } from "../components/GueIcons";
 
 function formatNaira(amount) {
   return new Intl.NumberFormat("en-NG").format(amount);
@@ -30,7 +31,8 @@ function normalizeProducts(items) {
     id: item.id,
     name: item.name,
     price: item.price,
-    previewClass: mapPreviewClass(item.name)
+    previewClass: mapPreviewClass(item.name),
+    description: item.description
   }));
 }
 
@@ -141,13 +143,32 @@ export default function ShopClient() {
               {statusMessage}
             </div>
           ) : null}
-          <div className="product-grid shop-product-grid">
+          <div className="grid3">
             {products.map((product) => (
-              <article key={product.id} className="product-card shop-product-card">
-                <div className={`label-preview ${product.previewClass}`} aria-hidden="true" />
-                <h3>{product.name}</h3>
-                <p className="price">N{formatNaira(product.price)}</p>
-                <button className="btn" type="button" onClick={() => addToCart(product)}>
+              <article key={product.id}>
+                <div className="pi">
+                  <div className={`label-preview ${product.previewClass}`} aria-hidden="true" />
+                  <div className="cart">
+                    <button
+                      type="button"
+                      aria-label={`Add ${product.name} to cart`}
+                      onClick={() => addToCart(product)}
+                    >
+                      <IconCart />
+                    </button>
+                  </div>
+                </div>
+                <div className="pr">
+                  <span>{product.name}</span>
+                  <span>N{formatNaira(product.price)}</span>
+                </div>
+                <p>{product.description || "Quality farm product from Gue Smart Farming."}</p>
+                <button
+                  className="btn btn-outline"
+                  type="button"
+                  style={{ marginTop: "10px", height: 34, fontSize: 12, padding: "0 16px" }}
+                  onClick={() => addToCart(product)}
+                >
                   Add to Cart
                 </button>
               </article>
