@@ -111,6 +111,31 @@ export function IconChat({ className = "i" }) {
   );
 }
 
+export function IconFish({ className = "i" }) {
+  return (
+    <Svg className={className}>
+      <path d="M3 12c3-4.5 7-6.5 11.5-6.5 3 0 5.5 2 7.5 6.5-2 4.5-4.5 6.5-7.5 6.5C10 18.5 6 16.5 3 12z" />
+      <path d="M18.5 12H22" />
+      <path d="m22 9.5 1.5 2.5-1.5 2.5" />
+      <circle cx="8.5" cy="11" r="0.4" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
+export function IconPig({ className = "i" }) {
+  return (
+    <Svg className={className}>
+      <ellipse cx="12" cy="14" rx="8" ry="6" />
+      <path d="M9 9.5c0-2 1.5-3.5 3-3.5s3 1.5 3 3.5" />
+      <circle cx="8" cy="12" r="0.4" fill="currentColor" stroke="none" />
+      <circle cx="16" cy="12" r="0.4" fill="currentColor" stroke="none" />
+      <ellipse cx="12" cy="15.5" rx="2.6" ry="2" />
+      <circle cx="11" cy="15.5" r="0.4" fill="currentColor" stroke="none" />
+      <circle cx="13" cy="15.5" r="0.4" fill="currentColor" stroke="none" />
+    </Svg>
+  );
+}
+
 export function IconPhone({ className = "i" }) {
   return (
     <Svg className={className}>

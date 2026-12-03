@@ -2423,6 +2423,7 @@ svg.i {
   text-align: center;
 }
 
+.sec h1,
 .sec h2 {
   font-size: clamp(28px, 4vw, 46px);
   margin-top: 10px;
@@ -2456,6 +2457,13 @@ svg.i {
 .about .lead .logo svg {
   width: 1em;
   height: 1em;
+}
+
+.about .lead .logo img {
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .hl {

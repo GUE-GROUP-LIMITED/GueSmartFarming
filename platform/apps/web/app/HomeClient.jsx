@@ -11,7 +11,6 @@ import {
   IconCart,
   IconChat,
   IconHeart,
-  IconLeaf,
   IconLeafBig,
   IconMail,
   IconPhone,
@@ -151,7 +150,7 @@ export default function HomeClient() {
         <p className="lead">
           At{" "}
           <span className="logo">
-            <IconLeaf />
+            <img src="/logo.png" alt="" />
             GUE <em>Smart Farming</em>
           </span>
           , we are a <span className="hl">registered Nigerian agribusiness</span> (RC 9478818)
