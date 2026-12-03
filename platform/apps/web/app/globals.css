@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
   /* ── Organic design tokens (design_reference) ── */
@@ -59,7 +59,8 @@ body {
   @apply bg-slate-50 text-slate-900;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -2174,7 +2175,7 @@ svg.i {
   border: 0;
   background: var(--dark);
   color: #fff;
-  font: 600 12.5px "Plus Jakarta Sans", sans-serif;
+  font: 600 12.5px "Poppins", sans-serif;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
@@ -2473,7 +2474,7 @@ svg.i {
 .about .sm {
   max-width: 30em;
   margin: 18px auto 22px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -2635,7 +2636,7 @@ svg.i {
 
 .pr + p {
   margin-top: 2px;
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -2732,7 +2733,7 @@ svg.i {
 }
 
 .fc p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted);
   flex: 1;
 }
@@ -2866,7 +2867,7 @@ svg.i {
 
 .gt p {
   max-width: 24em;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -2897,7 +2898,7 @@ svg.i {
   gap: 8px;
   align-items: flex-start;
   padding: 3px 0;
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
   list-style: none;
   text-decoration: none;
@@ -3202,7 +3203,7 @@ svg.i {
   border: 0;
   background: var(--lime);
   color: #0b2012;
-  font: 600 13px "Plus Jakarta Sans", sans-serif;
+  font: 600 13px "Poppins", sans-serif;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
@@ -3487,7 +3488,7 @@ svg.i {
   border-radius: 999px;
   height: 40px;
   padding: 0 18px;
-  font: 600 12.5px "Plus Jakarta Sans", sans-serif;
+  font: 600 12.5px "Poppins", sans-serif;
 }
 
 .brand-page-shell .btn:hover {
@@ -3674,7 +3675,7 @@ svg.i {
   background: transparent;
   padding: 8px 20px;
   border-radius: 999px;
-  font: 600 12.5px "Plus Jakarta Sans", sans-serif;
+  font: 600 12.5px "Poppins", sans-serif;
   color: var(--muted);
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease;
@@ -3701,7 +3702,7 @@ svg.i {
   color: var(--ink);
   border-radius: 999px;
   padding: 8px 18px;
-  font: 500 12.5px "Plus Jakarta Sans", sans-serif;
+  font: 500 12.5px "Poppins", sans-serif;
   cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
@@ -3738,7 +3739,7 @@ svg.i {
 .brand-page-shell textarea {
   border-radius: 14px;
   padding: 12px 14px;
-  font: 400 14px "Plus Jakarta Sans", sans-serif;
+  font: 400 14px "Poppins", sans-serif;
 }
 
 .auth-note {
