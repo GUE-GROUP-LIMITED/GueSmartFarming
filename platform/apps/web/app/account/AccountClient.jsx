@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getClientSession } from "../lib/session";
+import { IconArrow } from "../components/GueIcons";
 
 const roleDescriptions = {
   customer: "Shop products and keep your order history in one place.",
@@ -176,27 +177,44 @@ export default function AccountClient() {
   }
 
   return (
-    <section className="brand-page-shell brand-page-flow">
-      <div className="page-hero compact-hero">
-        <div className="page-hero__content">
-          <p className="eyebrow">Account</p>
-          <h2>Create account or sign in</h2>
-          <p>Your details stay linked to your account, and your cart stays saved while you continue.</p>
-        </div>
+    <section className="brand-page-shell">
+      <div className="sec" style={{ paddingTop: 0, marginBottom: "2rem" }}>
+        <span className="tag">Account</span>
+        <h1>Create account or sign in</h1>
+        <p className="brand-page-copy" style={{ margin: "14px auto 0", maxWidth: "44rem" }}>
+          Your details stay linked to your account, and your cart stays saved while you continue.
+        </p>
       </div>
 
-      <div className="split-panel">
-        <article className="access-card">
-          <h3>Create account or sign in</h3>
-          {nextPath ? (
-            <p className="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-700">
-              Sign in to continue checkout.
-            </p>
-          ) : null}
-          <div className="mb-4 flex gap-2">
+      <div className="contact" style={{ marginTop: 0, gridTemplateColumns: "1fr 1.5fr" }}>
+        <div className="gt">
+          <Link className="logo" href="/">
+            <img src="/logo.png" alt="Gue Smart Farming logo" />
+            GUE <em>Smart Farming</em>
+          </Link>
+          <h2>Your farm account</h2>
+          <p>
+            Track orders, manage your farmer profile, view invoices, and reorder feed and
+            fertilizer — all in one place.
+          </p>
+          {session ? (
+            <span className="session-chip">
+              <i /> Signed in as {session.displayName}
+            </span>
+          ) : (
+            <span className="session-chip" style={{ color: "var(--muted)" }}>
+              <i style={{ background: "var(--muted)" }} /> Not signed in
+            </span>
+          )}
+        </div>
+
+        <article className="access-card" style={{ padding: "1.9rem" }}>
+          <div className="auth-tabs" role="tablist">
             <button
               type="button"
-              className={authMode === "create" ? "btn" : "btn btn-outline"}
+              role="tab"
+              aria-selected={authMode === "create"}
+              className={`auth-tab${authMode === "create" ? " on" : ""}`}
               onClick={() => setAuthMode("create")}
               disabled={isSubmitting}
             >
@@ -204,7 +222,9 @@ export default function AccountClient() {
             </button>
             <button
               type="button"
-              className={authMode === "signin" ? "btn" : "btn btn-outline"}
+              role="tab"
+              aria-selected={authMode === "signin"}
+              className={`auth-tab${authMode === "signin" ? " on" : ""}`}
               onClick={() => setAuthMode("signin")}
               disabled={isSubmitting}
             >
@@ -212,110 +232,122 @@ export default function AccountClient() {
             </button>
           </div>
 
-          <form className="space-y-4" onSubmit={authMode === "signin" ? handleSignIn : handleCreateAccount}>
-            <div>
-              <label className="block text-sm font-semibold text-slate-700" htmlFor="display-name">
-                Name
-              </label>
-              <input
-                id="display-name"
-                ref={displayNameInputRef}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                type="text"
-                value={displayName}
-                onChange={(event) => setDisplayName(event.target.value)}
-                placeholder="Enter your name"
-                disabled={authMode === "signin"}
-              />
-            </div>
+          {nextPath ? (
+            <p className="auth-note">Sign in to continue checkout.</p>
+          ) : null}
 
-            <div>
-              <label className="block text-sm font-semibold text-slate-700" htmlFor="email">
-                Email
-              </label>
-              <input
-                id="email"
-                ref={emailInputRef}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="Enter your email"
-              />
-            </div>
+          <form onSubmit={authMode === "signin" ? handleSignIn : handleCreateAccount}>
+            <div style={{ display: "grid", gap: "1rem" }}>
+              <div className="auth-field">
+                <label htmlFor="display-name">Name</label>
+                <input
+                  id="display-name"
+                  ref={displayNameInputRef}
+                  type="text"
+                  value={displayName}
+                  onChange={(event) => setDisplayName(event.target.value)}
+                  placeholder="Enter your name"
+                  disabled={authMode === "signin"}
+                />
+              </div>
 
-            <div>
-              <label className="block text-sm font-semibold text-slate-700" htmlFor="password">
-                Password
-              </label>
-              <input
-                id="password"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="Use at least 8 characters"
-              />
-            </div>
+              <div className="auth-field">
+                <label htmlFor="email">Email</label>
+                <input
+                  id="email"
+                  ref={emailInputRef}
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="Enter your email"
+                />
+              </div>
 
-            <div>
-              <label className="block text-sm font-semibold text-slate-700" htmlFor="role">
-                Account type
-              </label>
-              <select
-                id="role"
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
-                value={role}
-                onChange={(event) => setRole(event.target.value)}
-                disabled={authMode === "signin"}
+              <div className="auth-field">
+                <label htmlFor="password">Password</label>
+                <input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  placeholder="Use at least 8 characters"
+                />
+              </div>
+
+              <div className="auth-field">
+                <label htmlFor="role">Account type</label>
+                <div className="role-chips" role="radiogroup" aria-label="Account type">
+                  {publicRoles.map((roleOption) => (
+                    <button
+                      key={roleOption}
+                      type="button"
+                      role="radio"
+                      aria-checked={role === roleOption}
+                      className={`role-chip${role === roleOption ? " on" : ""}`}
+                      onClick={() => setRole(roleOption)}
+                      disabled={authMode === "signin"}
+                    >
+                      {roleOption === "customer" ? "Customer" : "Farmer"}
+                    </button>
+                  ))}
+                </div>
+                {authMode === "create" ? (
+                  <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)" }}>
+                    {roleDescriptions[role]}
+                  </p>
+                ) : (
+                  <p style={{ margin: 0, fontSize: "12.5px", color: "var(--muted)" }}>
+                    Choose the account type that fits how you buy from us.
+                  </p>
+                )}
+              </div>
+
+              <button
+                className="btn l"
+                type="submit"
+                disabled={isSubmitting}
+                style={{ width: "100%", height: 46, fontSize: 14 }}
               >
-                {publicRoles.map((roleOption) => (
-                  <option key={roleOption} value={roleOption}>
-                    {roleOption}
-                  </option>
-                ))}
-              </select>
-              {authMode === "create" ? (
-                <p className="mt-2 text-sm text-slate-600">{roleDescriptions[role]}</p>
-              ) : (
-                <p className="mt-2 text-sm text-slate-600">Choose the account type that fits how you buy from us.</p>
-              )}
-            </div>
-
-            <div className="flex flex-wrap gap-3">
-              <button className="btn" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? "Working..." : authMode === "signin" ? "Sign In" : "Create Account"}
+                {isSubmitting
+                  ? "Working..."
+                  : authMode === "signin"
+                    ? "Sign In"
+                    : "Create Account"}
               </button>
             </div>
           </form>
 
-          {message ? <p className="mt-4 text-sm text-slate-600">{message}</p> : null}
-        </article>
-
-        <article className="access-card">
-          <h3>Current session</h3>
-          {session ? (
-            <div className="space-y-3 text-sm text-slate-700">
-              <p><strong>Name:</strong> {session.displayName}</p>
-              <p><strong>Email:</strong> {session.email}</p>
-              <p><strong>Account type:</strong> {session.role}</p>
-              <p><strong>Account reference:</strong> {session.userId}</p>
-              <div className="hero-actions">
-                <button className="btn btn-outline" type="button" onClick={handleSignOut}>Sign Out</button>
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm text-slate-600">No active session yet.</p>
-          )}
-
-          {session ? (
-            <div className="hero-actions">
-              <Link href="/portal" className="btn btn-outline">Continue</Link>
-              <Link href="/dashboard" className="btn btn-outline">Open Account Summary</Link>
-            </div>
+          {message ? (
+            <p className={message.toLowerCase().includes("success") || message.toLowerCase().includes("signed in") ? "auth-success" : "auth-error"}>
+              {message}
+            </p>
           ) : null}
         </article>
       </div>
+
+      {session ? (
+        <div className="contact" style={{ marginTop: "1.5rem", gridTemplateColumns: "1fr 1.5fr" }}>
+          <div className="gt">
+            <h2>Signed in</h2>
+            <p>
+              <strong>{session.displayName}</strong> · {session.email} · {session.role}
+            </p>
+            <button className="btn btn-outline" type="button" onClick={handleSignOut}>
+              Sign Out
+            </button>
+          </div>
+          <div className="cols" style={{ alignItems: "center" }}>
+            <div>
+              <h4>Account reference</h4>
+              <p style={{ fontSize: "12.5px", color: "var(--muted)" }}>{session.userId}</p>
+            </div>
+            <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              <Link className="btn l" href="/portal">Open Farmer Portal <b><IconArrow /></b></Link>
+              <Link className="btn d" href="/dashboard">Account Summary</Link>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

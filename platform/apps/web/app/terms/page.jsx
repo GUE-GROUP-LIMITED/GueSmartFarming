@@ -9,20 +9,29 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <section className="brand-page-shell brand-page-flow">
-      <p className="brand-kicker">LEGAL</p>
-      <h1 className="brand-page-title">Terms of Service</h1>
-      <p className="brand-page-copy">
-        By using this website, you agree to lawful use, accurate account details,
-        and compliance with order, payment, and delivery terms communicated by Gue Smart Farming Limited.
-      </p>
-      <p className="brand-page-copy">
-        Product availability, pricing, and delivery schedules may change based on operations,
-        stock levels, and logistics constraints.
-      </p>
-      <p className="brand-page-copy">
-        For contractual and service questions, contact info@guesmartfarming.com.
-      </p>
+    <section className="brand-page-shell">
+      <div className="sec" style={{ paddingTop: 0, marginBottom: "2rem" }}>
+        <span className="tag">Legal</span>
+        <h1>Terms of Service</h1>
+      </div>
+
+      <article className="access-card" style={{ maxWidth: "52rem", margin: "0 auto" }}>
+        <p className="brand-page-copy">
+          By using this website, you agree to lawful use, accurate account details,
+          and compliance with order, payment, and delivery terms communicated by Gue Smart Farming Limited.
+        </p>
+        <p className="brand-page-copy">
+          Product availability, pricing, and delivery schedules may change based on operations,
+          stock levels, and logistics constraints.
+        </p>
+        <p className="brand-page-copy">
+          For contractual and service questions, contact{" "}
+          <a href="mailto:info@guesmartfarming.com" style={{ color: "var(--green)", fontWeight: 600 }}>
+            info@guesmartfarming.com
+          </a>
+          .
+        </p>
+      </article>
     </section>
   );
 }
