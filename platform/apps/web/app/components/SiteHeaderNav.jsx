@@ -3,20 +3,22 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { getSavedCart } from "../lib/cart";
+import { IconArrow, IconCart, IconMenu, IconSearch } from "./GueIcons";
 
 const nav = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "About us" },
   { href: "/feed", label: "Feed Mill" },
   { href: "/farm", label: "Farm" },
   { href: "/fertilizer", label: "Fertilizer" },
-  { href: "/shop", label: "Shop" },
+  { href: "/shop", label: "Products" },
   { href: "/contact", label: "Contact" },
   { href: "/portal", label: "Farmer Portal" }
 ];
 
 export default function SiteHeaderNav() {
   const [cartItems, setCartItems] = useState([]);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   function refreshCart() {
     setCartItems(getSavedCart());
@@ -47,28 +49,42 @@ export default function SiteHeaderNav() {
   const cartCount = cartItems.length;
 
   return (
-    <nav className="mock-nav" aria-label="Primary">
-      <Link href="/" className="mock-nav-brand" aria-label="Gue Smart Farming home">
-        <img className="mock-nav-logo" src="/logo.png" alt="Gue Smart Farming logo" />
-        <span className="mock-nav-brand-text">
-          <span className="mock-nav-name">GUE <em>Smart Farming</em></span>
-          <span className="mock-nav-sub">Crop Production · Livestock</span>
-        </span>
+    <nav className="wrap nav" aria-label="Primary">
+      <Link href="/" className="logo" aria-label="Gue Smart Farming home">
+        <img src="/logo.png" alt="Gue Smart Farming logo" />
+        GUE <em>Smart Farming</em>
       </Link>
 
-      <ul className="mock-nav-links">
+      <ul className={`links${menuOpen ? " on" : ""}`}>
         {nav.map((item) => (
           <li key={item.href}>
-            <Link href={item.href}>{item.label}</Link>
+            <Link href={item.href} onClick={() => setMenuOpen(false)}>
+              {item.label}
+            </Link>
           </li>
         ))}
       </ul>
 
-      <div className="mock-nav-cta-wrap">
-        <Link href="/contact" className="mock-nav-cta">Get in Touch</Link>
-        <Link href="/shop" className="mock-nav-cart" aria-label={`${cartCount} items in cart`}>
-          Cart {cartCount}
+      <div className="tools">
+        <Link href="/shop" className="ib" aria-label="Search products">
+          <IconSearch />
         </Link>
+        <Link href="/shop" className="ib" aria-label={`${cartCount} items in cart`}>
+          <IconCart />
+          <span className={`cnt${cartCount ? " on" : ""}`}>{cartCount}</span>
+        </Link>
+        <Link href="/shop" className="btn d">
+          Shop Now <b><IconArrow /></b>
+        </Link>
+        <button
+          type="button"
+          className="ib menu"
+          aria-label="Menu"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <IconMenu />
+        </button>
       </div>
     </nav>
   );
