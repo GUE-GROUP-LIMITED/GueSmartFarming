@@ -38,7 +38,7 @@ export default function CheckoutClient() {
   const [cart, setCart] = useState([]);
   const [session, setSession] = useState(null);
   const [isSessionLoading, setIsSessionLoading] = useState(true);
-  const [deliveryAddress, setDeliveryAddress] = useState(contactDetails.address);
+  const [deliveryAddress, setDeliveryAddress] = useState("");
   const [recurring, setRecurring] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
@@ -279,7 +279,7 @@ export default function CheckoutClient() {
 
             <div className="contact-card support-panel">
               <h4 className="support-panel__title">Need help with your order?</h4>
-              <p>{contactDetails.address}</p>
+              <p>Head Office: {contactDetails.headOfficeAddress}</p>
               <a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a>
               <a href={contactDetails.emailHref}>Send Email</a>
               <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer">

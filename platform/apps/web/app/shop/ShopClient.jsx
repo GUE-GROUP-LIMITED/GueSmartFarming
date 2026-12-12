@@ -355,7 +355,7 @@ export default function ShopClient() {
 
           <div className="contact-card support-panel">
             <h4 className="support-panel__title">Order support</h4>
-            <p>{contactDetails.address}</p>
+            <p>Head Office: {contactDetails.headOfficeAddress}</p>
             <a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a>
             <a href={contactDetails.emailHref}>Send Email</a>
             <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer">

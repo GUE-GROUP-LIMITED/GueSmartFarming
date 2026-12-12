@@ -63,7 +63,7 @@ const facts = [
   ["RC Number", "9478818"],
   ["Tax ID", "2620717638582"],
   ["Registered", "10 April 2026"],
-  ["Headquarters", "Wannune, Benue State"],
+  ["Headquarters", "Makurdi, Benue State"],
   ["Parent Company", "Gue Group Limited (RC 7501599)"],
   ["Focus", "Feed · Livestock · Fertilizer"]
 ];
@@ -89,7 +89,7 @@ export default function AboutPage() {
           dependable quality.
         </p>
         <p className="sm">
-          From our farm in Wannune, Benue State, we combine careful farming practices with modern
+          From our farm in Ugondo, Makurdi, Benue State, we combine careful farming practices with modern
           processing to deliver feed, fertilizer, and livestock products farmers can trust.
         </p>
         <Link className="btn l" href="/contact">

@@ -57,7 +57,7 @@ const trustFacts = [
     "RC 7501599"
   ],
   [
-    "Headquartered in Wannune, Benue State, supplying quality farm products and services to growers across Nigeria.",
+    "Headquartered in Makurdi, Benue State, supplying quality farm products and services to growers across Nigeria.",
     "Our Location",
     "Benue, Nigeria"
   ],
@@ -107,7 +107,7 @@ export default function HomeClient() {
               <div className="pin">
                 <i>●</i>
                 <span>
-                  Wannune Farm
+                  Ugondo Farm
                   <br />
                   Benue State, Nigeria
                 </span>
@@ -147,7 +147,7 @@ export default function HomeClient() {
           </span>
           , we are a <span className="hl">registered Nigerian agribusiness</span> (RC 9478818)
           and a <span className="hl">subsidiary of Gue Group Limited</span>. From our farm in{" "}
-          <span className="hl">Wannune, Benue State</span>, we combine crop production,
+          <span className="hl">Ugondo, Makurdi, Benue State</span>, we combine crop production,
           livestock, aquaculture, feed milling, and organic fertilizer into one{" "}
           <span className="hl">integrated farming system</span>.
         </p>
@@ -316,7 +316,8 @@ export default function HomeClient() {
               <ul>
                 <li><IconPhone />{contactDetails.phoneLabel}</li>
                 <li><IconMail />{contactDetails.email}</li>
-                <li><IconPin />{contactDetails.address}</li>
+                <li><IconPin /><span><strong>Head Office:</strong> {contactDetails.headOfficeAddress}</span></li>
+                <li><IconPin /><span><strong>Farm Facility:</strong> {contactDetails.farmFacilityAddress}</span></li>
                 <li>Mon – Sat · 8:00am – 6:00pm</li>
               </ul>
             </div>
@@ -333,7 +334,7 @@ export default function HomeClient() {
                 <a href={contactDetails.phoneHref} aria-label="Phone">
                   <IconPhone />
                 </a>
-                <a href={contactDetails.mapHref} target="_blank" rel="noreferrer" aria-label="Open map">
+                <a href={contactDetails.headOfficeMapHref} target="_blank" rel="noreferrer" aria-label="Open head office map">
                   <IconPin />
                 </a>
               </div>

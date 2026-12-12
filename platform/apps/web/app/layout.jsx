@@ -15,7 +15,7 @@ export const metadata = {
     default: "Gue Smart Farming Limited | RC 9478818",
     template: "%s | Gue Smart Farming Limited"
   },
-  description: "Gue Smart Farming Limited — crop production, livestock farming, aquaculture, feed mill, organic fertilizer, and smart farming technologies in Wannune, Benue State, Nigeria. Subsidiary of Gue Group Limited.",
+  description: "Gue Smart Farming Limited — crop production, livestock farming, aquaculture, feed mill, organic fertilizer, and smart farming technologies in Makurdi, Benue State, Nigeria. Subsidiary of Gue Group Limited.",
   applicationName: "Gue Smart Farming Limited",
   category: "Agriculture",
   alternates: {
@@ -30,7 +30,7 @@ export const metadata = {
     "broiler feed",
     "fish feed",
     "pig feed",
-    "Wannune"
+    "Makurdi"
   ],
   robots: {
     index: true,
@@ -45,7 +45,7 @@ export const metadata = {
   },
   openGraph: {
     title: "Gue Smart Farming Limited",
-    description: "Integrated feed production, livestock, and organic fertilizer systems — Wannune, Benue State, Nigeria.",
+    description: "Integrated feed production, livestock, and organic fertilizer systems — Makurdi, Benue State, Nigeria.",
     type: "website",
     url: siteUrl,
     siteName: "Gue Smart Farming Limited",
@@ -62,7 +62,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Gue Smart Farming Limited",
-    description: "Integrated feed production, livestock, and organic fertilizer systems — Wannune, Benue State, Nigeria.",
+    description: "Integrated feed production, livestock, and organic fertilizer systems — Makurdi, Benue State, Nigeria.",
     images: ["/og-image.svg"]
   },
   verification: {
@@ -98,10 +98,9 @@ export default function RootLayout({ children }) {
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "HVCH+482, Wannune",
-      addressLocality: "Wannune",
+      streetAddress: contactDetails.headOfficeStreet,
+      addressLocality: "Makurdi",
       addressRegion: "Benue",
-      postalCode: "981107",
       addressCountry: "NG"
     }
   };
@@ -164,7 +163,8 @@ export default function RootLayout({ children }) {
                 <ul>
                   <li><IconPhone /><a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a></li>
                   <li><IconMail /><a href={contactDetails.emailHref}>{contactDetails.email}</a></li>
-                  <li><IconPin />{contactDetails.address}</li>
+                  <li><IconPin /><span><strong>Head Office:</strong> {contactDetails.headOfficeAddress}</span></li>
+                  <li><IconPin /><span><strong>Farm Facility:</strong> {contactDetails.farmFacilityAddress}</span></li>
                 </ul>
               </div>
 
@@ -190,7 +190,7 @@ export default function RootLayout({ children }) {
               <a href={contactDetails.phoneHref} aria-label="Phone">
                 <IconPhone />
               </a>
-              <a href={contactDetails.mapHref} target="_blank" rel="noreferrer" aria-label="Open map">
+              <a href={contactDetails.headOfficeMapHref} target="_blank" rel="noreferrer" aria-label="Open head office map">
                 <IconPin />
               </a>
               <div className="cp">

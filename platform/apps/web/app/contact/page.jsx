@@ -11,7 +11,7 @@ import {
 export const metadata = {
   title: "Contact",
   description:
-    "Contact Gue Smart Farming Limited for feed orders, inquiries, and support in Wannune, Benue State, Nigeria.",
+    "Contact Gue Smart Farming Limited for feed orders, inquiries, and support in Makurdi, Benue State, Nigeria.",
   alternates: {
     canonical: "/contact"
   }
@@ -52,7 +52,8 @@ export default function ContactPage() {
               <ul>
                 <li><IconPhone /><a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a></li>
                 <li><IconMail /><a href={contactDetails.emailHref}>{contactDetails.email}</a></li>
-                <li><IconPin />{contactDetails.address}</li>
+                <li><IconPin /><span><strong>Head Office:</strong>{" "}<a href={contactDetails.headOfficeMapHref} target="_blank" rel="noreferrer">{contactDetails.headOfficeAddress}</a></span></li>
+                <li><IconPin /><span><strong>Farm Facility:</strong>{" "}<a href={contactDetails.farmFacilityMapHref} target="_blank" rel="noreferrer">{contactDetails.farmFacilityAddress}</a></span></li>
               </ul>
             </div>
             <div>
@@ -88,11 +89,11 @@ export default function ContactPage() {
             <a href={contactDetails.phoneHref} aria-label="Phone">
               <IconPhone />
             </a>
-            <a href={contactDetails.mapHref} target="_blank" rel="noreferrer" aria-label="Open map">
+            <a href={contactDetails.headOfficeMapHref} target="_blank" rel="noreferrer" aria-label="Open head office map">
               <IconPin />
             </a>
             <div className="cp">
-              We typically reply within 24 hours · Wannune, Benue State, Nigeria
+              We typically reply within 24 hours · Makurdi, Benue State, Nigeria
             </div>
           </div>
         </div>
