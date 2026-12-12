@@ -119,7 +119,7 @@ export default function HomeClient() {
         </div>
         <div className="brand-group-links">
           <a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group</a>
-          <a href="https://www.guecyber.ng" target="_blank" rel="noreferrer">Gue Cyber</a>
+          <a href="https://cyber.guegroup.com" target="_blank" rel="noreferrer">Gue Cyber</a>
         </div>
       </section>
 

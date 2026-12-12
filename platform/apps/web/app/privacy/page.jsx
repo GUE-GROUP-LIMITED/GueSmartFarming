@@ -1,3 +1,5 @@
+import { contactDetails } from "../site-data";
+
 export const metadata = {
   title: "Privacy Policy",
   description:
@@ -21,7 +23,7 @@ export default function PrivacyPage() {
         account management, customer support, and legal compliance.
       </p>
       <p className="brand-page-copy">
-        For privacy requests, contact info@guesmartfarming.com.
+        For privacy requests, contact {contactDetails.email}.
       </p>
     </section>
   );

@@ -1,3 +1,5 @@
+import { contactDetails } from "../site-data";
+
 export const metadata = {
   title: "Terms of Service",
   description:
@@ -21,7 +23,7 @@ export default function TermsPage() {
         stock levels, and logistics constraints.
       </p>
       <p className="brand-page-copy">
-        For contractual and service questions, contact info@guesmartfarming.com.
+        For contractual and service questions, contact {contactDetails.email}.
       </p>
     </section>
   );

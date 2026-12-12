@@ -1,4 +1,4 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.guesmartfarming.com";
+import { siteUrl } from "./site-config";
 
 export default function robots() {
   return {

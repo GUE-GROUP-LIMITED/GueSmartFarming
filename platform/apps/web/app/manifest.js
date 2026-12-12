@@ -6,17 +6,17 @@ export default function manifest() {
       "Integrated feed production, livestock farming, aquaculture, and fertilizer systems in Nigeria.",
     start_url: "/",
     display: "standalone",
-    background_color: "#07111D",
-    theme_color: "#1A7A3C",
+    background_color: "#071b3a",
+    theme_color: "#071b3a",
     lang: "en-NG",
     icons: [
       {
-        src: "/logo-packaging-final.png",
+        src: "/gue-icon-192.png",
         sizes: "192x192",
         type: "image/png"
       },
       {
-        src: "/logo-packaging-final.png",
+        src: "/gue-icon-512.png",
         sizes: "512x512",
         type: "image/png"
       }

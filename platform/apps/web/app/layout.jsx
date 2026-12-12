@@ -2,8 +2,9 @@ import "./globals.css";
 import Link from "next/link";
 import Script from "next/script";
 import SiteHeaderNav from "./components/SiteHeaderNav";
+import { siteUrl } from "./site-config";
+import { contactDetails } from "./site-data";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.guesmartfarming.com";
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
 export const metadata = {
@@ -70,9 +71,9 @@ export const metadata = {
     }
   },
   icons: {
-    icon: "/logo-packaging-final.png",
-    shortcut: "/logo-packaging-final.png",
-    apple: "/logo-packaging-final.png"
+    icon: "/gue-icon-192.png",
+    shortcut: "/gue-icon-192.png",
+    apple: "/gue-icon-192.png"
   }
 };
 
@@ -83,15 +84,15 @@ export default function RootLayout({ children }) {
     name: "Gue Smart Farming Limited",
     legalName: "Gue Smart Farming Limited",
     url: siteUrl,
-    email: "info@guesmartfarming.com",
+    email: contactDetails.email,
     telephone: "+2349041157068",
     description:
       "Integrated feed production, livestock farming, aquaculture, and organic fertilizer systems in Nigeria.",
-    logo: `${siteUrl}/logo-packaging-final.png`,
+    logo: `${siteUrl}/gue-logo.png`,
     sameAs: [
       "https://www.guegroup.com",
-      "https://www.guecyber.ng",
-      "https://www.guerealty.com"
+      "https://cyber.guegroup.com",
+      "https://realty.guegroup.com"
     ],
     address: {
       "@type": "PostalAddress",
@@ -132,8 +133,8 @@ export default function RootLayout({ children }) {
             <div className="site-footer__top">
               <div>
                 <div className="site-footer__brand-wrap">
-                  <img className="site-footer__brand-logo" src="/logo.png" alt="Gue Smart Farming logo" />
-                  <div className="site-footer__brand">GUE <em>Smart Farming</em></div>
+                  <img className="site-footer__brand-logo" src="/gue-logo.png" alt="Gue Smart Farming logo" />
+                  <div className="site-footer__brand">GUE <em>SMART FARMING</em></div>
                 </div>
                 <p className="site-footer__brand-sub">
                   Crop Production · Livestock · Aquaculture · Smart Farming · Subsidiary of Gue Group Limited
@@ -154,9 +155,8 @@ export default function RootLayout({ children }) {
                 <h4>GUE Group</h4>
                 <ul>
                   <li><a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group Limited</a></li>
-                  <li><a href="https://www.guecyber.ng" target="_blank" rel="noreferrer">Gue Cyber Nigeria</a></li>
-                  <li><a href="https://www.guecyber.com" target="_blank" rel="noreferrer">Gue Cyber Belgium</a></li>
-                  <li><a href="https://www.guerealty.com" target="_blank" rel="noreferrer">Gue Realty</a></li>
+                  <li><a href="https://cyber.guegroup.com" target="_blank" rel="noreferrer">Gue Cyber Limited</a></li>
+                  <li><a href="https://realty.guegroup.com" target="_blank" rel="noreferrer">Gue Realty</a></li>
                 </ul>
               </div>
 
@@ -174,7 +174,7 @@ export default function RootLayout({ children }) {
                 © {new Date().getFullYear()} GUE Smart Farming Ltd · RC 9478818 · Tax ID: 2620717638582 ·
                 Subsidiary of Gue Group Limited (RC 7501599) · Nigeria
               </span>
-              <a href="mailto:info@guesmartfarming.com">info@guesmartfarming.com</a>
+              <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
             </div>
           </div>
         </footer>

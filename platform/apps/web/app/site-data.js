@@ -90,12 +90,14 @@ export const shopProducts = [
   }
 ];
 
+const contactEmail = "farms@guegroup.com";
+
 export const contactDetails = {
   address: "HVCH+482, Wannune 981107, Benue, Nigeria",
   phoneLabel: "0904 115 7068",
   phoneHref: "tel:+2349041157068",
-  email: "info@guesmartfarming.com",
+  email: contactEmail,
   whatsappHref: "https://wa.me/2349041157068?text=Hello%20Gue%20Smart%20Farming%20Limited%2C%20I%20want%20to%20make%20an%20order.",
-  emailHref: "mailto:info@guesmartfarming.com?subject=Product%20Inquiry%20-%20Gue%20Smart%20Farming",
+  emailHref: `mailto:${contactEmail}?subject=Product%20Inquiry%20-%20Gue%20Smart%20Farming`,
   mapHref: "https://maps.google.com/?q=HVCH%2B482%2C%20Wannune%20981107%2C%20Benue%2C%20Nigeria"
 };

@@ -1,4 +1,4 @@
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.guesmartfarming.com";
+import { siteUrl } from "./site-config";
 
 const publicRoutes = [
   { path: "", priority: 1.0, changeFrequency: "weekly" },

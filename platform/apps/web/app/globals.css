@@ -1981,3 +1981,275 @@ body {
     padding-right: 1rem;
   }
 }
+
+/* GUE Group brand */
+:root,
+.brand-home {
+  --brand-accent: #cc2020;
+  --brand-accent-light: #ffaaaa;
+  --brand-accent-dim: rgba(204, 32, 32, 0.12);
+  --brand-accent-border: rgba(204, 32, 32, 0.3);
+  --brand-red: #cc2020;
+  --brand-navy: #102c5e;
+  --brand-dark: #071b3a;
+  --brand-panel: #102c5e;
+  --brand-text: #d3e0ef;
+  --brand-muted: #b7c8dd;
+  --brand-heading: #f7f9ff;
+}
+
+.site-header {
+  background: #071b3a;
+}
+
+.site-header::before,
+.mock-nav::after,
+.site-footer::before {
+  background: linear-gradient(90deg, #cc2020, #102c5e 55%, transparent);
+}
+
+.mock-nav {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.mock-nav-logo,
+.site-footer__brand-logo {
+  width: 52px;
+  height: 44px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #f7f3e8;
+  object-fit: contain;
+  filter: none;
+}
+
+.mock-nav-name {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.mock-nav-name em,
+.site-footer__brand em {
+  color: #ffaaaa;
+}
+
+.mock-nav-links {
+  gap: 0.85rem;
+}
+
+.mock-nav-links a {
+  color: #f0f6ff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mock-nav-links a:hover,
+.site-footer__col a:hover,
+.site-footer__bottom a:hover {
+  color: #ffaaaa;
+}
+
+.mock-nav-cta,
+.brand-btn,
+.brand-page-shell .btn {
+  background: #cc2020;
+  border: 1px solid #cc2020;
+  border-radius: 999px;
+  color: #fff;
+}
+
+.mock-nav-cta:hover,
+.brand-btn:hover,
+.brand-page-shell .btn:hover {
+  background: #a3171d;
+  border-color: #a3171d;
+}
+
+.mock-nav-cart {
+  border-radius: 999px;
+}
+
+.mock-nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 6px;
+  color: #fff;
+}
+
+.mock-nav-toggle span {
+  display: block;
+  height: 2px;
+  background: currentColor;
+}
+
+.mock-nav-toggle span + span {
+  margin-top: 5px;
+}
+
+.mock-nav a:focus-visible,
+.mock-nav-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.brand-home,
+.brand-page-shell {
+  background: #071b3a;
+}
+
+.brand-hero-bg {
+  background: linear-gradient(150deg, rgba(7, 27, 58, 0.88), rgba(16, 44, 94, 0.77)), url("https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=80") center/cover no-repeat;
+}
+
+.brand-hero::before,
+.brand-hero-topbar {
+  background: linear-gradient(90deg, #cc2020, #102c5e 55%, transparent);
+}
+
+.brand-btn-ghost,
+.brand-page-shell .btn-outline {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #f7f9ff;
+}
+
+.brand-btn-ghost:hover,
+.brand-page-shell .btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #fff;
+}
+
+.brand-page-shell .brand-kicker,
+.brand-inline-link,
+.brand-page-shell .price,
+.brand-page-shell .cart-total {
+  color: #ffaaaa;
+}
+
+.brand-page-shell .card,
+.brand-page-shell .access-card,
+.brand-page-shell .product-card,
+.brand-page-shell .cart-panel,
+.brand-page-shell .contact-card,
+.brand-page-shell .page-hero {
+  border-color: rgba(204, 32, 32, 0.3);
+}
+
+.brand-service-tone-0::before,
+.brand-service-tone-2::before {
+  background: #cc2020;
+}
+
+.brand-service-tone-1::before {
+  background: #5976a7;
+}
+
+.site-footer {
+  background: #071b3a;
+  border-color: rgba(204, 32, 32, 0.3);
+}
+
+.site-footer__brand-sub,
+.site-footer__col h4,
+.site-footer__col a,
+.site-footer__bottom,
+.site-footer__bottom a {
+  color: #b7c8dd;
+}
+
+@media (max-width: 1250px) {
+  .mock-nav {
+    flex-wrap: wrap;
+    padding: 0.5rem 1rem;
+  }
+
+  .mock-nav-brand {
+    padding: 0;
+  }
+
+  .mock-nav-links {
+    display: none;
+    order: 3;
+    width: 100%;
+    overflow: visible;
+    padding: 0.5rem 0 0;
+  }
+
+  .mock-nav-links--open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .mock-nav-links a {
+    display: block;
+    padding: 0.65rem 0.25rem;
+  }
+
+  .mock-nav-cta-wrap {
+    margin-left: auto;
+  }
+
+  .mock-nav-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 520px) {
+  .mock-nav {
+    gap: 0.4rem;
+  }
+
+  .mock-nav-brand {
+    gap: 0.45rem;
+  }
+
+  .mock-nav-logo {
+    width: 44px;
+    height: 38px;
+  }
+
+  .mock-nav-name {
+    font-size: 0.76rem;
+  }
+
+  .mock-nav-sub {
+    font-size: 0.52rem;
+    letter-spacing: 0;
+  }
+
+  .mock-nav-cta {
+    display: none;
+  }
+
+  .mock-nav-cta-wrap {
+    gap: 0.4rem;
+  }
+
+  .mock-nav-cart {
+    padding: 0.5rem 0.65rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .mock-nav {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .mock-nav-logo {
+    width: 38px;
+  }
+
+  .mock-nav-name {
+    font-size: 0.68rem;
+  }
+}
