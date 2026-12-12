@@ -2,8 +2,10 @@ import "./globals.css";
 import Link from "next/link";
 import Script from "next/script";
 import SiteHeaderNav from "./components/SiteHeaderNav";
-import { siteUrl } from "./site-config";
+import GsapMotion from "./components/GsapMotion";
+import { IconChat, IconMail, IconPhone, IconPin } from "./components/GueIcons";
 import { contactDetails } from "./site-data";
+import { siteUrl } from "./site-config";
 
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
@@ -129,29 +131,26 @@ export default function RootLayout({ children }) {
         />
 
         <footer className="site-footer">
-          <div className="site-footer__inner">
-            <div className="site-footer__top">
+          <div className="wrap">
+            <Link href="/" className="logo footer-logo" aria-label="Gue Smart Farming home">
+              <img src="/gue-logo.png" alt="" />
+              GUE <em>SMART FARMING</em>
+            </Link>
+            <div className="cols">
               <div>
-                <div className="site-footer__brand-wrap">
-                  <img className="site-footer__brand-logo" src="/gue-logo.png" alt="Gue Smart Farming logo" />
-                  <div className="site-footer__brand">GUE <em>SMART FARMING</em></div>
-                </div>
-                <p className="site-footer__brand-sub">
-                  Crop Production · Livestock · Aquaculture · Smart Farming · Subsidiary of Gue Group Limited
-                </p>
-              </div>
-
-              <div className="site-footer__col">
-                <h4>Company</h4>
+                <h4>Quick Link</h4>
                 <ul>
-                  <li><Link href="/about">About</Link></li>
+                  <li><Link href="/">Home</Link></li>
+                  <li><Link href="/about">About us</Link></li>
                   <li><Link href="/feed">Feed Mill</Link></li>
                   <li><Link href="/farm">Farm</Link></li>
+                  <li><Link href="/fertilizer">Fertilizer</Link></li>
+                  <li><Link href="/shop">Shop</Link></li>
                   <li><Link href="/contact">Contact</Link></li>
                 </ul>
               </div>
 
-              <div className="site-footer__col">
+              <div>
                 <h4>GUE Group</h4>
                 <ul>
                   <li><a href="https://www.guegroup.com" target="_blank" rel="noreferrer">Gue Group Limited</a></li>
@@ -160,24 +159,50 @@ export default function RootLayout({ children }) {
                 </ul>
               </div>
 
-              <div className="site-footer__col">
+              <div>
+                <h4>Contact</h4>
+                <ul>
+                  <li><IconPhone /><a href={contactDetails.phoneHref}>{contactDetails.phoneLabel}</a></li>
+                  <li><IconMail /><a href={contactDetails.emailHref}>{contactDetails.email}</a></li>
+                  <li><IconPin />{contactDetails.address}</li>
+                </ul>
+              </div>
+
+              <div>
                 <h4>Legal</h4>
                 <ul>
                   <li><Link href="/privacy">Privacy Policy</Link></li>
                   <li><Link href="/terms">Terms of Service</Link></li>
+                  <li><Link href="/portal">Farmer Portal</Link></li>
                 </ul>
               </div>
             </div>
 
-            <div className="site-footer__bottom">
-              <span>
+            <div className="soc">
+              <i className="bl l" />
+              <i className="bl r" />
+              <a href={contactDetails.whatsappHref} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+                <IconChat />
+              </a>
+              <a href={contactDetails.emailHref} aria-label="Email">
+                <IconMail />
+              </a>
+              <a href={contactDetails.phoneHref} aria-label="Phone">
+                <IconPhone />
+              </a>
+              <a href={contactDetails.mapHref} target="_blank" rel="noreferrer" aria-label="Open map">
+                <IconPin />
+              </a>
+              <div className="cp">
                 © {new Date().getFullYear()} GUE Smart Farming Ltd · RC 9478818 · Tax ID: 2620717638582 ·
-                Subsidiary of Gue Group Limited (RC 7501599) · Nigeria
-              </span>
-              <a href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+                Subsidiary of Gue Group Limited (RC 7501599) · Nigeria ·{" "}
+                <a className="footer-email" href={`mailto:${contactDetails.email}`}>{contactDetails.email}</a>
+              </div>
             </div>
           </div>
         </footer>
+
+        <GsapMotion />
 
         {gaMeasurementId ? (
           <>

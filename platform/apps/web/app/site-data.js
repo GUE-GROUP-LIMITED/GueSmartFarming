@@ -62,31 +62,36 @@ export const shopProducts = [
     id: "starter",
     name: "Broiler Starter (50kg)",
     price: 42000,
-    previewClass: "label-starter"
+    previewClass: "label-starter",
+    description: "High-protein starter feed for strong, healthy chick growth."
   },
   {
     id: "grower",
     name: "Broiler Grower (50kg)",
     price: 38000,
-    previewClass: "label-grower"
+    previewClass: "label-grower",
+    description: "Balanced nutrition for steady weight gain and flock health."
   },
   {
     id: "fish",
     name: "Fish Feed Floating (50kg)",
     price: 50000,
-    previewClass: "label-fish"
+    previewClass: "label-fish",
+    description: "Floating feed formulated for catfish and tilapia farming."
   },
   {
     id: "pig",
     name: "Pig Feed (50kg)",
     price: 36000,
-    previewClass: "label-pig"
+    previewClass: "label-pig",
+    description: "High-protein feed supporting healthy pig growth."
   },
   {
     id: "fertilizer",
     name: "Organic Manure (50kg)",
     price: 8000,
-    previewClass: "label-fertilizer"
+    previewClass: "label-fertilizer",
+    description: "Organic manure that nourishes soil and strengthens crops."
   }
 ];
 
