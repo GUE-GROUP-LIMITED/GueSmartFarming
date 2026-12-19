@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { contactDetails } from "../site-data";
 import {
   IconArrow,
@@ -32,7 +33,7 @@ export default function ContactPage() {
       <div className="contact" style={{ marginTop: "2rem" }}>
         <div className="gt">
           <Link className="logo" href="/">
-            <img src="/logo.png" alt="Gue Smart Farming logo" />
+            <Image src="/logo-optimized.png" alt="Gue Smart Farming logo" width={38} height={48} />
             GUE <em>Smart Farming</em>
           </Link>
           <h2>We&apos;d love to hear from you</h2>

@@ -2,15 +2,15 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { contactDetails, shopProducts } from "../site-data";
 import { clearSavedCart, getSavedCart, saveCart } from "../lib/cart";
+import { loadProducts as loadCatalogProducts, normalizeProduct } from "../lib/products";
 import { IconCart, IconLeaf, IconPin, IconSparkle } from "../components/GueIcons";
 
 function formatNaira(amount) {
   return new Intl.NumberFormat("en-NG").format(amount);
 }
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000";
 
 const CATEGORY_ORDER = ["All", "Feed", "Fertilizer", "Other"];
 
@@ -55,19 +55,12 @@ function categoryOf(name = "") {
   return "Other";
 }
 
-function normalizeProducts(items) {
-  return items.map((item) => ({
-    id: item.id,
-    name: item.name,
-    price: item.price,
-    previewClass: mapPreviewClass(item.name),
-    description: item.description
-  }));
-}
-
 export default function ShopClient() {
   const router = useRouter();
-  const [products, setProducts] = useState(normalizeProducts(shopProducts));
+  const [products, setProducts] = useState(shopProducts.map((item) => ({
+    ...normalizeProduct(item),
+    previewClass: mapPreviewClass(item.name)
+  })));
   const [cart, setCart] = useState([]);
   const [cartReady, setCartReady] = useState(false);
   const [isLoadingProducts, setIsLoadingProducts] = useState(true);
@@ -91,19 +84,8 @@ export default function ShopClient() {
 
     async function loadProducts() {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/ecommerce/products`, {
-          cache: "no-store"
-        });
-
-        if (!response.ok) {
-          throw new Error("Unable to fetch products");
-        }
-
-        const payload = await response.json();
-
-        if (active && Array.isArray(payload) && payload.length) {
-          setProducts(normalizeProducts(payload));
-        }
+        const payload = await loadCatalogProducts();
+        if (active) setProducts(payload.map((item) => ({ ...item, previewClass: mapPreviewClass(item.name) })));
       } catch {
         if (active) {
           setStatusMessage("Our live catalog is temporarily unavailable. Showing our standard product list.");
@@ -261,11 +243,18 @@ export default function ShopClient() {
             {visibleProducts.map((product) => (
               <article key={product.id}>
                 <div className="pi">
-                  <div className={`label-preview ${product.previewClass}`} aria-hidden="true" />
+                  <Image
+                    className="store-product-image"
+                    src={product.imageUrl}
+                    alt={`${product.name} packaging`}
+                    fill
+                    sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 30vw"
+                  />
                   <div className="cart">
                     <button
                       type="button"
                       aria-label={`Add ${product.name} to cart`}
+                      disabled={Number.isFinite(product.stock) && product.stock < 1}
                       onClick={() => addToCart(product)}
                     >
                       <IconCart />
@@ -277,9 +266,13 @@ export default function ShopClient() {
                   <span>N{formatNaira(product.price)}</span>
                 </div>
                 <p>{product.description || "Quality farm product from Gue Smart Farming."}</p>
+                {Number.isFinite(product.stock) && product.stock < 1 ? (
+                  <p className="product-stock-out">Currently out of stock</p>
+                ) : null}
                 <button
                   className="btn btn-outline"
                   type="button"
+                  disabled={Number.isFinite(product.stock) && product.stock < 1}
                   style={{ marginTop: "10px", height: 34, fontSize: 12, padding: "0 16px" }}
                   onClick={() => addToCart(product)}
                 >

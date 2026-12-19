@@ -2,7 +2,7 @@ export const websiteSections = [
   {
     id: "feed",
     title: "Feed Mill Production",
-    image: "/bags.png",
+    image: "/bags-optimized.jpg",
     imageAlt: "Gue Smart Farming feed and fertilizer bag lineup",
     cards: [
       {
@@ -62,6 +62,7 @@ export const shopProducts = [
     id: "starter",
     name: "Broiler Starter (50kg)",
     price: 42000,
+    imageUrl: "/product-starter.jpg",
     previewClass: "label-starter",
     description: "High-protein starter feed for strong, healthy chick growth."
   },
@@ -69,6 +70,7 @@ export const shopProducts = [
     id: "grower",
     name: "Broiler Grower (50kg)",
     price: 38000,
+    imageUrl: "/product-grower.jpg",
     previewClass: "label-grower",
     description: "Balanced nutrition for steady weight gain and flock health."
   },
@@ -76,6 +78,7 @@ export const shopProducts = [
     id: "fish",
     name: "Fish Feed Floating (50kg)",
     price: 50000,
+    imageUrl: "/product-fish.jpg",
     previewClass: "label-fish",
     description: "Floating feed formulated for catfish and tilapia farming."
   },
@@ -83,6 +86,7 @@ export const shopProducts = [
     id: "pig",
     name: "Pig Feed (50kg)",
     price: 36000,
+    imageUrl: "/product-pig.jpg",
     previewClass: "label-pig",
     description: "High-protein feed supporting healthy pig growth."
   },
@@ -90,6 +94,7 @@ export const shopProducts = [
     id: "fertilizer",
     name: "Organic Manure (50kg)",
     price: 8000,
+    imageUrl: "/product-manure.jpg",
     previewClass: "label-fertilizer",
     description: "Organic manure that nourishes soil and strengthens crops."
   }

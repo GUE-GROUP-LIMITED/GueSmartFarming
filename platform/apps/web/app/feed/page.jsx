@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { websiteSections } from "../site-data";
 import { IconArrow, IconFish, IconHeart, IconPig } from "../components/GueIcons";
 
@@ -36,7 +37,14 @@ export default function FeedPage() {
       </div>
 
       {feed.image ? (
-        <img className="brand-showcase" src={feed.image} alt={feed.imageAlt} />
+        <Image
+          className="brand-showcase"
+          src={feed.image}
+          alt={feed.imageAlt}
+          width={1200}
+          height={675}
+          sizes="(max-width: 900px) 100vw, 80vw"
+        />
       ) : null}
 
       <div className="grid3" style={{ marginTop: "2rem" }}>

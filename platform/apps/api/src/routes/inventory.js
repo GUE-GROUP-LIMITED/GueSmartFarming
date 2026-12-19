@@ -1,22 +1,18 @@
 import express from "express";
+import { prisma } from "../db.js";
+import { asyncRoute } from "../middleware/async.js";
 import { auth, permit } from "../middleware/auth.js";
 
 const router = express.Router();
 
-const stock = [
-  { item: "Maize", quantityKg: 9200, reorderLevelKg: 6000 },
-  { item: "Soybean", quantityKg: 2800, reorderLevelKg: 4000 },
-  { item: "Fish meal", quantityKg: 2100, reorderLevelKg: 2000 },
-  { item: "Premix", quantityKg: 640, reorderLevelKg: 500 }
-];
-
-router.get("/raw-materials", auth(), permit("admin", "manager", "warehouse"), (_req, res) => {
-  const withAlerts = stock.map((s) => ({
-    ...s,
-    lowStock: s.quantityKg <= s.reorderLevelKg
-  }));
-
-  res.json(withAlerts);
-});
+router.get("/raw-materials", auth(), permit("admin", "manager", "warehouse"), asyncRoute(async (_req, res) => {
+  const materials = await prisma.rawMaterial.findMany({ orderBy: { name: "asc" } });
+  return res.json(materials.map((item) => ({
+    ...item,
+    quantityKg: Number(item.quantityKg),
+    reorderLevelKg: Number(item.reorderLevelKg),
+    lowStock: Number(item.quantityKg) <= Number(item.reorderLevelKg)
+  })));
+}));
 
 export default router;

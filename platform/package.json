@@ -11,7 +11,10 @@
     "dev:api": "npm run dev --workspace @gue/api",
     "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
     "db:generate": "npm run db:generate --workspace @gue/db",
-    "db:migrate": "npm run db:migrate --workspace @gue/db"
+    "db:migrate": "npm run db:migrate --workspace @gue/db",
+    "db:seed": "npm run db:seed --workspace @gue/db",
+    "test": "npm run test --workspace @gue/api",
+    "build": "npm run build --workspace @gue/web"
   },
   "devDependencies": {
     "concurrently": "^9.0.1"

@@ -6,7 +6,12 @@ export function parseCookies(cookieHeader = "") {
       return acc;
     }
 
-    acc[name] = decodeURIComponent(rest.join("="));
+    const value = rest.join("=");
+    try {
+      acc[name] = decodeURIComponent(value);
+    } catch {
+      acc[name] = value;
+    }
     return acc;
   }, {});
 }

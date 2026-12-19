@@ -1,131 +1,135 @@
 import express from "express";
 import crypto from "node:crypto";
+import { promisify } from "node:util";
 import { z } from "zod";
 import { prisma } from "../db.js";
+import { asyncRoute } from "../middleware/async.js";
 import { auth } from "../middleware/auth.js";
-import { clearAuthCookie, setAuthCookie } from "../middleware/cookie.js";
+import { clearAuthCookie, parseCookies, setAuthCookie } from "../middleware/cookie.js";
 
-const router = express.Router();
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7;
-
+const pbkdf2 = promisify(crypto.pbkdf2);
 const accountSchema = z.object({
-  fullName: z.string().min(2),
-  email: z.string().email(),
-  password: z.string().min(8),
+  fullName: z.string().trim().min(2).max(120),
+  email: z.string().trim().email().max(255),
+  password: z.string().min(8).max(200),
   role: z.enum(["customer", "farmer"]).default("customer")
 });
-
 const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(1)
+  email: z.string().trim().email().max(255),
+  password: z.string().min(1).max(200)
+});
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1).max(200),
+  newPassword: z.string().min(8).max(200)
 });
 
-function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
-  const derivedKey = crypto.pbkdf2Sync(password, salt, 100000, 64, "sha512").toString("hex");
+export async function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
+  const derivedKey = (await pbkdf2(password, salt, 100000, 64, "sha512")).toString("hex");
   return `${salt}:${derivedKey}`;
 }
 
-function verifyPassword(password, passwordHash) {
-  const [salt, storedKey] = passwordHash.split(":");
-  const derivedKey = crypto.pbkdf2Sync(password, salt, 100000, 64, "sha512").toString("hex");
-  return crypto.timingSafeEqual(Buffer.from(storedKey, "hex"), Buffer.from(derivedKey, "hex"));
+export async function verifyPassword(password, passwordHash) {
+  const [salt, storedKey] = String(passwordHash || "").split(":");
+  if (!salt || !storedKey || !/^[a-f\d]{128}$/i.test(storedKey)) return false;
+
+  const derivedKey = await pbkdf2(password, salt, 100000, 64, "sha512");
+  const expected = Buffer.from(storedKey, "hex");
+  return expected.length === derivedKey.length && crypto.timingSafeEqual(expected, derivedKey);
 }
 
-function createSessionResponse(user) {
+function publicUser(user) {
   return {
     userId: user.id,
     displayName: user.fullName,
     email: user.email,
-    role: user.role.toLowerCase()
+    role: user.role.toLowerCase().replaceAll("_", "-")
   };
 }
 
-router.post("/register", async (req, res) => {
-  const parsed = accountSchema.safeParse(req.body);
-
-  if (!parsed.success) {
-    return res.status(400).json({ error: parsed.error.flatten() });
-  }
-
-  const { fullName, email, password, role } = parsed.data;
-
-  const existingUser = await prisma.user.findUnique({ where: { email } });
-  if (existingUser) {
-    return res.status(409).json({ error: "An account with this email already exists." });
-  }
-
-  const user = await prisma.user.create({
+async function createSession(prismaClient, user, res) {
+  const token = crypto.randomBytes(32).toString("hex");
+  await prismaClient.session.create({
     data: {
-      fullName,
-      email,
-      passwordHash: hashPassword(password),
-      role: role.toUpperCase()
+      token,
+      userId: user.id,
+      expiresAt: new Date(Date.now() + SESSION_TTL_MS)
     }
   });
-
-  const token = crypto.randomBytes(32).toString("hex");
-  await prisma.$executeRaw`
-    INSERT INTO "Session" (id, token, "userId", "createdAt", "expiresAt")
-    VALUES (${crypto.randomUUID()}, ${token}, ${user.id}, ${new Date()}, ${new Date(Date.now() + SESSION_TTL_MS)})
-  `;
-
   setAuthCookie(res, token, SESSION_TTL_MS / 1000);
-  return res.status(201).json(createSessionResponse(user));
-});
+  return publicUser(user);
+}
 
-router.post("/login", async (req, res) => {
-  const parsed = loginSchema.safeParse(req.body);
+export function createAuthRouter(prismaClient = prisma) {
+  const router = express.Router();
 
-  if (!parsed.success) {
-    return res.status(400).json({ error: parsed.error.flatten() });
-  }
+  router.post("/register", asyncRoute(async (req, res) => {
+    const parsed = accountSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
 
-  const { email, password } = parsed.data;
-  const user = await prisma.user.findUnique({ where: { email } });
+    const { fullName, password, role } = parsed.data;
+    const email = parsed.data.email.toLowerCase();
+    const existingUser = await prismaClient.user.findUnique({ where: { email } });
+    if (existingUser) {
+      return res.status(409).json({ error: "An account with this email already exists." });
+    }
 
-  if (!user || !verifyPassword(password, user.passwordHash)) {
-    return res.status(401).json({ error: "Invalid email or password." });
-  }
+    const user = await prismaClient.user.create({
+      data: { fullName, email, passwordHash: await hashPassword(password), role: role.toUpperCase() }
+    });
+    return res.status(201).json(await createSession(prismaClient, user, res));
+  }));
 
-  const token = crypto.randomBytes(32).toString("hex");
-  await prisma.$executeRaw`
-    INSERT INTO "Session" (id, token, "userId", "createdAt", "expiresAt")
-    VALUES (${crypto.randomUUID()}, ${token}, ${user.id}, ${new Date()}, ${new Date(Date.now() + SESSION_TTL_MS)})
-  `;
+  router.post("/login", asyncRoute(async (req, res) => {
+    const parsed = loginSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
 
-  setAuthCookie(res, token, SESSION_TTL_MS / 1000);
-  return res.json(createSessionResponse(user));
-});
+    const email = parsed.data.email.toLowerCase();
+    const user = await prismaClient.user.findUnique({ where: { email } });
+    if (!user || !user.isActive || !(await verifyPassword(parsed.data.password, user.passwordHash))) {
+      return res.status(401).json({ error: "Invalid email or password." });
+    }
 
-router.post("/logout", async (req, res) => {
-  const cookies = req.headers.cookie || "";
-  const token = cookies
-    .split(";")
-    .map((item) => item.trim())
-    .find((item) => item.startsWith("gue_auth="))
-    ?.split("=")[1];
+    return res.json(await createSession(prismaClient, user, res));
+  }));
 
-  if (token) {
-    await prisma.$executeRaw`
-      DELETE FROM "Session" WHERE token = ${decodeURIComponent(token)}
-    `;
-  }
+  router.post("/logout", asyncRoute(async (req, res) => {
+    const token = parseCookies(req.headers.cookie || "").gue_auth;
+    if (token) await prismaClient.session.deleteMany({ where: { token } });
+    clearAuthCookie(res);
+    return res.json({ ok: true });
+  }));
 
-  clearAuthCookie(res);
-  res.json({ ok: true });
-});
-
-router.get("/me", auth(false), async (req, res) => {
-  if (!req.user) {
-    return res.status(401).json({ error: "Unauthorized" });
-  }
-
-  return res.json({
-    userId: req.user.id,
-    displayName: req.user.fullName,
-    email: req.user.email,
-    role: req.user.role
+  router.get("/me", auth(false, prismaClient), (req, res) => {
+    if (!req.user) return res.status(401).json({ error: "Unauthorized" });
+    return res.json({
+      userId: req.user.id,
+      displayName: req.user.fullName,
+      email: req.user.email,
+      role: req.user.role
+    });
   });
-});
 
-export default router;
+  router.post("/password", auth(true, prismaClient), asyncRoute(async (req, res) => {
+    const parsed = changePasswordSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ error: parsed.error.flatten() });
+
+    const user = await prismaClient.user.findUnique({ where: { id: req.user.id } });
+    if (!user || !(await verifyPassword(parsed.data.currentPassword, user.passwordHash))) {
+      return res.status(400).json({ error: "Current password is incorrect." });
+    }
+
+    await prismaClient.user.update({
+      where: { id: user.id },
+      data: { passwordHash: await hashPassword(parsed.data.newPassword) }
+    });
+    await prismaClient.session.deleteMany({
+      where: { userId: user.id, id: { not: req.user.sessionId } }
+    });
+    return res.json({ ok: true });
+  }));
+
+  return router;
+}
+
+export default createAuthRouter();

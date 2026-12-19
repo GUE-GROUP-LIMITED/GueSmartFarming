@@ -120,7 +120,9 @@ export default function CheckoutClient() {
 
       setOrderId(payload.id);
       setMessageType("success");
-      setMessage("Order submitted successfully. Our team will contact you for delivery confirmation.");
+      const confirmedTotal = Number(payload.invoice?.amount);
+      const totalMessage = Number.isFinite(confirmedTotal) ? ` Confirmed total: N${formatNaira(confirmedTotal)}.` : "";
+      setMessage(`Order submitted successfully.${totalMessage} Our team will contact you for delivery confirmation and payment.`);
       setCart([]);
       clearSavedCart();
     } catch (error) {

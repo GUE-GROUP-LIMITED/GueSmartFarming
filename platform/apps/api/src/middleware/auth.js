@@ -1,59 +1,38 @@
-import { parseCookies } from "./cookie.js";
 import { prisma } from "../db.js";
+import { parseCookies } from "./cookie.js";
 
-export function auth(required = true) {
+export function auth(required = true, prismaClient = prisma) {
   return (req, res, next) => {
-    const run = async () => {
-      const cookies = parseCookies(req.headers.cookie || "");
-      const token = cookies.gue_auth;
+    const token = parseCookies(req.headers.cookie || "").gue_auth;
 
-      if (!token) {
-        if (required) {
-          return res.status(401).json({ error: "Unauthorized" });
-        }
-
-        req.user = null;
-        return next();
-      }
-
-      const rows = await prisma.$queryRaw`
-        SELECT
-          s.id AS "sessionId",
-          s.token,
-          s."userId",
-          s."expiresAt",
-          u.id AS "id",
-          u."fullName",
-          u.email,
-          u.role
-        FROM "Session" s
-        INNER JOIN "User" u ON u.id = s."userId"
-        WHERE s.token = ${token}
-        LIMIT 1
-      `;
-
-      const session = rows[0];
-
-      if (!session || session.expiresAt <= new Date()) {
-        if (required) {
-          return res.status(401).json({ error: "Unauthorized" });
-        }
-
-        req.user = null;
-        return next();
-      }
-
-      req.user = {
-        id: session.id,
-        role: session.role.toLowerCase(),
-        fullName: session.fullName,
-        email: session.email
-      };
-
+    if (!token) {
+      if (required) return res.status(401).json({ error: "Unauthorized" });
+      req.user = null;
       return next();
-    };
+    }
 
-    run().catch((error) => next(error));
+    prismaClient.session
+      .findUnique({ where: { token }, include: { user: true } })
+      .then(async (session) => {
+        if (!session || session.expiresAt <= new Date() || !session.user.isActive) {
+          if (session) {
+            await prismaClient.session.deleteMany({ where: { token } });
+          }
+          if (required) return res.status(401).json({ error: "Unauthorized" });
+          req.user = null;
+          return next();
+        }
+
+        req.user = {
+          id: session.user.id,
+          sessionId: session.id,
+          role: session.user.role.toLowerCase().replaceAll("_", "-"),
+          fullName: session.user.fullName,
+          email: session.user.email
+        };
+        return next();
+      })
+      .catch(next);
   };
 }
 
@@ -63,6 +42,6 @@ export function permit(...roles) {
       return res.status(403).json({ error: "Forbidden" });
     }
 
-    next();
+    return next();
   };
 }

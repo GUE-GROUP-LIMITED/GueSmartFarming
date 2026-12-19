@@ -1,8 +1,8 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
   /* ── Organic design tokens (design_reference) ── */
@@ -353,7 +353,7 @@ h1, h2 {
 }
 
 .home-hero {
-  background: linear-gradient(rgba(11, 61, 46, 0.56), rgba(11, 61, 46, 0.45)), url('/bags.png') center 22% / cover;
+  background: linear-gradient(rgba(11, 61, 46, 0.56), rgba(11, 61, 46, 0.45)), url('/bags-optimized.jpg') center 22% / cover;
 }
 
 .compact-hero {
@@ -516,7 +516,7 @@ h1, h2 {
   height: 250px;
   border-radius: 1rem;
   border: 1px solid #d7e1dd;
-  background-image: url('/labels.png');
+  background-image: url('/labels-optimized.jpg');
   background-repeat: no-repeat;
   background-size: 1250px 833px;
   background-color: #f6f8f7;
@@ -958,7 +958,7 @@ h1, h2 {
 .brand-hero-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(150deg, rgba(15, 26, 58, 0.85) 0%, rgba(26, 74, 40, 0.75) 100%), url("https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=1200&q=80") center/cover no-repeat;
+  background: linear-gradient(150deg, rgba(15, 26, 58, 0.85) 0%, rgba(26, 74, 40, 0.75) 100%);
   z-index: 0;
 }
 
@@ -1782,7 +1782,7 @@ h1, h2 {
 }
 
 .brand-page-shell .shop-hero {
-  background-image: url('/labels.png');
+  background-image: url('/labels-optimized.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -3095,7 +3095,7 @@ svg.i {
 }
 
 .home-hero {
-  background: linear-gradient(rgba(15, 40, 15, 0.18), rgba(15, 40, 15, 0.18)), url('/bags.png') center 22% / cover;
+  background: linear-gradient(rgba(15, 40, 15, 0.18), rgba(15, 40, 15, 0.18)), url('/bags-optimized.jpg') center 22% / cover;
 }
 
 .page-hero__content {
@@ -3140,6 +3140,50 @@ svg.i {
 .cart-box {
   border: 1px solid var(--line);
   background: var(--card);
+}
+
+.store-product-image {
+  object-fit: contain;
+  padding: 10px;
+  background: #fff;
+}
+
+.home-photo-image {
+  object-fit: cover;
+}
+
+.product-stock-out {
+  margin-top: 8px;
+  color: #a13d2b;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.cart button:disabled,
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-nav-link {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 14px;
+  background: var(--dark);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.admin-nav-link:hover {
+  background: var(--green);
+  color: #fff;
 }
 
 .cart-item {
@@ -3405,7 +3449,7 @@ svg.i {
 }
 
 .brand-page-shell .shop-hero {
-  background-image: linear-gradient(rgba(234, 243, 236, 0.72), rgba(234, 243, 236, 0.72)), url('/labels.png');
+  background-image: linear-gradient(rgba(234, 243, 236, 0.72), rgba(234, 243, 236, 0.72)), url('/labels-optimized.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

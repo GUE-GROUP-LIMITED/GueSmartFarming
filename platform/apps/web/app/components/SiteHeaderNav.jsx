@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { getSavedCart } from "../lib/cart";
+import { getClientSession } from "../lib/session";
 import { IconArrow, IconCart, IconMenu, IconSearch, IconUser } from "./GueIcons";
 
 const nav = [
@@ -19,6 +21,7 @@ const nav = [
 export default function SiteHeaderNav() {
   const [cartItems, setCartItems] = useState([]);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   function refreshCart() {
     setCartItems(getSavedCart());
@@ -26,6 +29,7 @@ export default function SiteHeaderNav() {
 
   useEffect(() => {
     refreshCart();
+    getClientSession().then((session) => setIsAdmin(session?.role === "admin"));
 
     function onStorage(event) {
       if (!event.key || event.key === "gue-smart-farming-cart") {
@@ -51,7 +55,7 @@ export default function SiteHeaderNav() {
   return (
     <nav className="wrap nav" aria-label="Primary">
       <Link href="/" className="logo" aria-label="Gue Smart Farming home">
-        <img src="/logo.png" alt="Gue Smart Farming logo" />
+        <Image src="/logo-optimized.png" alt="Gue Smart Farming logo" width={38} height={48} priority />
         GUE <em>Smart Farming</em>
       </Link>
 
@@ -71,6 +75,7 @@ export default function SiteHeaderNav() {
       </ul>
 
       <div className="tools">
+        {isAdmin ? <Link href="/admin" className="admin-nav-link">Admin</Link> : null}
         <Link href="/shop" className="ib" aria-label="Search products">
           <IconSearch />
         </Link>

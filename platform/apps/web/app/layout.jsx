@@ -73,9 +73,9 @@ export const metadata = {
     }
   },
   icons: {
-    icon: "/logo-packaging-final.png",
-    shortcut: "/logo-packaging-final.png",
-    apple: "/logo-packaging-final.png"
+    icon: "/logo-optimized.png",
+    shortcut: "/logo-optimized.png",
+    apple: "/logo-optimized.png"
   }
 };
 
@@ -90,7 +90,7 @@ export default function RootLayout({ children }) {
     telephone: "+2349041157068",
     description:
       "Integrated feed production, livestock farming, aquaculture, and organic fertilizer systems in Nigeria.",
-    logo: `${siteUrl}/logo-packaging-final.png`,
+    logo: `${siteUrl}/logo-optimized.png`,
     sameAs: [
       "https://www.guegroup.com",
       "https://www.guecyber.ng",

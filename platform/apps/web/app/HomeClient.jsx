@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { contactDetails, shopProducts } from "./site-data";
 import { getSavedCart, saveCart } from "./lib/cart";
+import { loadProducts, normalizeProduct } from "./lib/products";
 import {
   IconArrow,
   IconArrowLeft,
@@ -74,7 +76,20 @@ function formatNaira(amount) {
 
 export default function HomeClient() {
   const [factIndex, setFactIndex] = useState(0);
+  const [products, setProducts] = useState(shopProducts.map(normalizeProduct));
   const fact = trustFacts[factIndex];
+
+  useEffect(() => {
+    let active = true;
+    loadProducts()
+      .then((items) => {
+        if (active) setProducts(items);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function addToCart(product) {
     const cart = getSavedCart();
@@ -97,13 +112,7 @@ export default function HomeClient() {
             </Link>
           </div>
           <div className="row">
-            <div
-              className="ph photo"
-              style={{
-                backgroundImage:
-                  "url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80')"
-              }}
-            >
+            <div className="ph photo field">
               <div className="pin">
                 <i>●</i>
                 <span>
@@ -113,10 +122,14 @@ export default function HomeClient() {
                 </span>
               </div>
             </div>
-            <div
-              className="ph photo"
-              style={{ backgroundImage: "url('/labels.png')" }}
-            >
+            <div className="ph photo">
+              <Image
+                className="home-photo-image"
+                src="/labels-optimized.jpg"
+                alt="Feed and fertilizer products made by Gue Smart Farming"
+                fill
+                sizes="(max-width: 760px) 90vw, 38vw"
+              />
               <div className="chip t">
                 <span className="av">
                   <i />
@@ -129,10 +142,15 @@ export default function HomeClient() {
             </div>
           </div>
         </div>
-        <div
-          className="ph man photo"
-          style={{ backgroundImage: "url('/bags.png')" }}
-        >
+        <div className="ph man photo">
+          <Image
+            className="home-photo-image"
+            src="/bags-optimized.jpg"
+            alt="Gue Smart Farming feed and fertilizer packaging range"
+            fill
+            priority
+            sizes="(max-width: 760px) 100vw, 35vw"
+          />
           <span className="lab">Our Products</span>
         </div>
       </section>
@@ -142,7 +160,7 @@ export default function HomeClient() {
         <p className="lead">
           At{" "}
           <span className="logo">
-            <img src="/logo.png" alt="" />
+            <Image src="/logo-optimized.png" alt="" width={28} height={35} />
             GUE <em>Smart Farming</em>
           </span>
           , we are a <span className="hl">registered Nigerian agribusiness</span> (RC 9478818)
@@ -168,14 +186,21 @@ export default function HomeClient() {
         <span className="tag">Products</span>
         <h2>Our Farm Products</h2>
         <div className="grid3">
-          {shopProducts.map((product) => (
+          {products.map((product) => (
             <article key={product.id}>
               <div className="pi">
-                <div className={`label-preview ${product.previewClass}`} aria-hidden="true" />
+                <Image
+                  className="store-product-image"
+                  src={product.imageUrl}
+                  alt={`${product.name} packaging`}
+                  fill
+                  sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 30vw"
+                />
                 <div className="cart">
                   <button
                     type="button"
                     aria-label={`Add ${product.name} to cart`}
+                    disabled={Number.isFinite(product.stock) && product.stock < 1}
                     onClick={() => addToCart(product)}
                   >
                     <IconCart />
@@ -187,6 +212,7 @@ export default function HomeClient() {
                 <span>N{formatNaira(product.price)}</span>
               </div>
               <p>{product.description || "Quality farm product from Gue Smart Farming."}</p>
+              {Number.isFinite(product.stock) && product.stock < 1 ? <p className="product-stock-out">Currently out of stock</p> : null}
             </article>
           ))}
           <article>
@@ -213,15 +239,14 @@ export default function HomeClient() {
           Why Choose Gue Smart Farming?
         </h2>
         <div className="wg">
-          <div
-            className="land"
-            style={{
-              backgroundImage:
-                "url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1200&q=80')",
-              backgroundSize: "cover",
-              backgroundPosition: "center"
-            }}
-          >
+          <div className="land">
+            <Image
+              className="home-photo-image"
+              src="/bags-optimized.jpg"
+              alt="Farm products and packaged feed"
+              fill
+              sizes="(max-width: 900px) 100vw, 45vw"
+            />
             <div className="join">
               <span className="av">
                 <i />
@@ -262,15 +287,14 @@ export default function HomeClient() {
             {fact[1]} | <span>{fact[2]}</span>
           </cite>
         </div>
-        <div
-          className="tp"
-          style={{
-            backgroundImage:
-              "url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80')",
-            backgroundSize: "cover",
-            backgroundPosition: "center"
-          }}
-        >
+        <div className="tp">
+          <Image
+            className="home-photo-image"
+            src="/labels-optimized.jpg"
+            alt="Gue Smart Farming product labels"
+            fill
+            sizes="(max-width: 900px) 100vw, 45vw"
+          />
           <div className="ctl">
             <button
               type="button"
@@ -297,7 +321,7 @@ export default function HomeClient() {
       <section className="contact">
         <div className="gt">
           <Link className="logo" href="/">
-            <img src="/logo.png" alt="Gue Smart Farming logo" />
+            <Image src="/logo-optimized.png" alt="Gue Smart Farming logo" width={38} height={48} />
             GUE <em>Smart Farming</em>
           </Link>
           <h2>Get in Touch</h2>

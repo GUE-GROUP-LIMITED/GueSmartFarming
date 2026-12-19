@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getClientSession } from "../lib/session";
 import { IconArrow } from "../components/GueIcons";
@@ -58,6 +59,10 @@ export default function AccountClient() {
   const [role, setRole] = useState("customer");
   const [session, setSession] = useState(null);
   const [message, setMessage] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [passwordMessage, setPasswordMessage] = useState("");
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const nextPath = getSafeNextPath(searchParams.get("next"));
   const modeParam = searchParams.get("mode");
@@ -118,6 +123,8 @@ export default function AccountClient() {
 
       if (nextPath) {
         router.push(nextPath);
+      } else if (payload.role === "admin") {
+        router.push("/admin");
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to create account right now.");
@@ -159,6 +166,8 @@ export default function AccountClient() {
 
       if (nextPath) {
         router.push(nextPath);
+      } else if (payload.role === "admin") {
+        router.push("/admin");
       }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to sign in right now.");
@@ -176,6 +185,29 @@ export default function AccountClient() {
     setSession(null);
   }
 
+  async function handlePasswordChange(event) {
+    event.preventDefault();
+    setIsChangingPassword(true);
+    setPasswordMessage("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/auth/password`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(getApiError(payload, "Unable to update password."));
+      setCurrentPassword("");
+      setNewPassword("");
+      setPasswordMessage("Password updated successfully.");
+    } catch (error) {
+      setPasswordMessage(error instanceof Error ? error.message : "Unable to update password.");
+    } finally {
+      setIsChangingPassword(false);
+    }
+  }
+
   return (
     <section className="brand-page-shell">
       <div className="sec" style={{ paddingTop: 0, marginBottom: "2rem" }}>
@@ -189,7 +221,7 @@ export default function AccountClient() {
       <div className="contact" style={{ marginTop: 0, gridTemplateColumns: "1fr 1.5fr" }}>
         <div className="gt">
           <Link className="logo" href="/">
-            <img src="/logo.png" alt="Gue Smart Farming logo" />
+            <Image src="/logo-optimized.png" alt="Gue Smart Farming logo" width={38} height={48} />
             GUE <em>Smart Farming</em>
           </Link>
           <h2>Your farm account</h2>
@@ -342,11 +374,31 @@ export default function AccountClient() {
               <p style={{ fontSize: "12.5px", color: "var(--muted)" }}>{session.userId}</p>
             </div>
             <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+              {session.role === "admin" ? <Link className="btn l" href="/admin">Open Admin Dashboard <b><IconArrow /></b></Link> : null}
               <Link className="btn l" href="/portal">Open Farmer Portal <b><IconArrow /></b></Link>
               <Link className="btn d" href="/dashboard">Account Summary</Link>
             </div>
           </div>
         </div>
+      ) : null}
+
+      {session ? (
+        <section className="access-card" style={{ maxWidth: "38rem", margin: "1.5rem auto 0" }}>
+          <h2 className="section-title">Change password</h2>
+          <p className="section-copy">Use your current password to set a new password for this account.</p>
+          <form onSubmit={handlePasswordChange} style={{ display: "grid", gap: "1rem", marginTop: "1rem" }}>
+            <div className="auth-field">
+              <label htmlFor="current-password">Current password</label>
+              <input id="current-password" type="password" autoComplete="current-password" minLength={1} maxLength={200} required value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} />
+            </div>
+            <div className="auth-field">
+              <label htmlFor="new-password">New password</label>
+              <input id="new-password" type="password" autoComplete="new-password" minLength={8} maxLength={200} required value={newPassword} onChange={(event) => setNewPassword(event.target.value)} />
+            </div>
+            <button className="btn l" type="submit" disabled={isChangingPassword}>{isChangingPassword ? "Updating…" : "Update password"}</button>
+          </form>
+          {passwordMessage ? <p className={passwordMessage.includes("successfully") ? "auth-success" : "auth-error"} role="status">{passwordMessage}</p> : null}
+        </section>
       ) : null}
     </section>
   );

@@ -1,101 +1,70 @@
-# Gue Smart Farming Platform (Production Foundation)
+# Gue Smart Farming Platform
 
-This folder implements a production-ready phase-1 architecture for Gue Smart Farming Limited under Gue Group Limited.
+The `platform` directory is an npm workspaces monorepo. It contains the public Next.js website, an Express API, and a PostgreSQL database managed with Prisma.
 
-## Included Layers
+## Run locally on Windows
 
-- Public website shell (Next.js app)
-- E-commerce system (API + web route)
-- Farmer portal (API + web route)
-- ERP dashboard (API + web route)
-- Inventory system
-- Production batch system
-- Livestock monitoring
-- Delivery and logistics module
-- Accounting module
-- Mobile app-ready API surface
-- Security baseline with role middleware
-- AI-ready endpoints for optimization and forecasting
+Use Node.js 20.9 or later, npm, and Docker Desktop. The Next.js 16 apps and `sharp` image optimizer require Node 20.9+. In PowerShell, use `npm.cmd` if the machine blocks the `npm.ps1` script.
 
-## Tech Stack
+From this directory, create local environment files:
 
-- Frontend: Next.js, React, Tailwind CSS
-- Backend: Node.js, Express
-- Database: PostgreSQL + Prisma
-- Payments: Paystack/Flutterwave integration stubs
-- Hosting ready for Render, DigitalOcean, or Vercel
+```powershell
+Copy-Item .env.example apps\api\.env
+Copy-Item .env.example packages\db\.env
+Copy-Item apps\web\.env.example apps\web\.env.local
+```
 
-## Quick Start
+Set `DATABASE_URL` in both `apps/api/.env` and `packages/db/.env` to the local PostgreSQL URL from `.env.example`. In `packages/db/.env`, set a real `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 12 characters. The seed script rejects the example’s blank credentials. Keep these files local; `.gitignore` excludes them.
 
-1. Copy environment file:
+Install dependencies, start PostgreSQL, create the Prisma client and database tables, then seed the initial admin and product catalog:
 
-   cp .env.example .env
+```powershell
+npm.cmd install
+docker compose up -d postgres
+npm.cmd run db:generate
+npm.cmd run db:migrate
+npm.cmd run db:seed
+```
 
-2. Install dependencies:
+Start the website and API together:
 
-   npm install
+```powershell
+npm.cmd run dev
+```
 
-3. Start PostgreSQL:
+- Website: <http://localhost:3000>
+- Admin dashboard: <http://localhost:3000/admin>
+- API liveness: <http://localhost:4000/health>
+- API and database readiness: <http://localhost:4000/health/ready>
 
-   docker compose up -d
+Sign in with the seeded admin email and password at `/account`. The seed creates catalog products with zero stock, so set available quantities under **Admin → Products** before accepting orders. Running the seed again updates the seeded admin password to the value in `packages/db/.env` and preserves existing product stock.
 
-4. Generate Prisma client and migrate:
+## Workspace map
 
-   npm run db:generate
-   npm run db:migrate
+```text
+apps/web/       Next.js App Router website, storefront, customer pages, admin UI
+apps/api/       Express API, authentication, orders, admin endpoints
+packages/db/    Prisma schema, migrations, and initial data seed
+docs/           Platform architecture notes
+```
 
-5. Run API and web apps:
+The admin dashboard at `/admin` manages products, order fulfilment status, product and raw-material stock, and user roles/access. The API enforces the admin role on every `/api/admin/*` route. Public registration only creates customer or farmer accounts. Create the first administrator through the seed command; other admins can then be promoted from **Admin → Accounts**.
 
-   npm run dev
+Product image paths are local paths under `apps/web/public`, such as `/product-starter.jpg`. Copy an image into that directory and reference its public path in the product editor. Next Image optimization serves responsive AVIF/WebP variants and caches transformed assets. The large source images remain in the repository for design work; the main site uses compressed, product-specific variants.
 
-- Web app: http://localhost:3000
-- API: http://localhost:4000
-- Health: http://localhost:4000/health
+## Useful commands
 
-## Vercel Deployment (Monorepo)
+```powershell
+npm.cmd run test       # API and security tests
+npm.cmd run build      # Production build for the public/admin web app
+npm.cmd run dev:api    # API only
+npm.cmd run dev:web    # Web app only
+```
 
-If deploying from this `platform` directory, configure your Vercel project as follows:
+The API health endpoint is a liveness check. `/health/ready` also connects to PostgreSQL. If login or checkout fails, check that Docker is running, migrations and seed completed, and the API workspace has the correct `DATABASE_URL`.
 
-- Root Directory: `platform` (or repo root if your Vercel project points there)
-- Framework Preset: Next.js
-- Install Command: `npm install`
-- Build Command: `npm run build --workspace @gue/web`
+## Current product scope
 
-This repository also includes `vercel.json` in this folder with install/build commands so production builds target the web app workspace.
+Products, stock, accounts, customer orders, invoices, and order history use PostgreSQL. Order creation takes prices from the database, checks and decrements stock in a transaction, and creates an unpaid invoice. Admin order statuses follow a fulfilment state machine; cancellation restores stock.
 
-## API Module Map
-
-- /api/ecommerce
-- /api/portal
-- /api/erp
-- /api/inventory
-- /api/production
-- /api/livestock
-- /api/logistics
-- /api/accounting
-- /api/dashboard
-- /api/payments
-- /api/ai
-
-## Mobile App Strategy
-
-The API contracts are designed for two clients:
-
-- Farmer app: ordering, tracking, invoices, support
-- Staff app: batch updates, livestock entry, delivery confirmation
-
-## Security Baseline
-
-- Role-based middleware (`x-role` for development)
-- Permission checks per route
-- Audit log model in database schema
-- Password hash storage model
-
-## Next Production Steps
-
-- Replace header-based auth with JWT + refresh tokens
-- Connect API routes to Prisma/PostgreSQL queries
-- Add background jobs for notifications and recurring orders
-- Integrate Paystack and Flutterwave live payment intents
-- Add monitoring (Sentry, OpenTelemetry, uptime checks)
-- Add CI/CD pipeline and environment promotion
+Paystack and Flutterwave remain unconfigured integration stubs: placing an order does not charge a customer. Live payment processing requires provider credentials, verified payment callbacks/webhooks, and a production deployment configuration. Some non-store operations endpoints (AI recommendations and some farm/ERP reports) are still sample/demo data.

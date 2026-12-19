@@ -180,7 +180,7 @@ export default function PortalClient() {
                       {invoice.status}
                     </span>
                   </div>
-                  <p className="mt-2 text-sm text-slate-700">Amount: N{formatNaira(invoice.amount)}</p>
+                  <p className="mt-2 text-sm text-slate-700">Amount: N{formatNaira(Number(invoice.amount))}</p>
                 </div>
               ))}
             </div>
